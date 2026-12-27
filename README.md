@@ -170,3 +170,51 @@ The SWT-bench adapter was checked against the harness source (test commands,
 setup commands, parsers, image keys). **Not exercised here:** real Docker runs
 of SWT-bench images and real model quality — that is what `make run` / `make
 eval` measure.
+
+## Prioritize the first pytest batch for a pull request
+
+Use two checkouts of a Python project and a list of current pytest node IDs.
+The ranker does not import either project, run any tests, or contact a model.
+It combines changes in string literals, test function edits, identifiers and
+optional line coverage from the base revision. Scores order the first batch.
+They are not probabilities. Always keep your full CI job.
+
+From this repository, with TestAgent installed, use the following commands.
+Only run pytest collection on a trusted checkout or in an isolated runner.
+Collection executes project code.
+
+```bash
+BASE=/path/to/base
+HEAD_DIR=/path/to/proposed
+(cd "$HEAD_DIR" && python -m pytest --collect-only -q) > nodes.txt &&
+testagent prioritize --base "$BASE" --head "$HEAD_DIR" --tests nodes.txt --budget 10 > first.json
+```
+
+The tests file may also be a JSON array of exact pytest IDs or an object keyed
+by ID. Optional `--coverage base.json` accepts a mapping from each original node
+ID to source paths and the 1-based lines executed on the base revision.
+
+```json
+{"tests/test_math.py::test_total[1]": {"src/math_ops.py": [1, 4, 9]}}
+```
+
+Read `tests[].id` as separate arguments to pytest. Never evaluate node IDs
+as shell commands. For example, run this from the directory containing
+`first.json` with the proposed checkout as its argument.
+
+```bash
+python - "$HEAD_DIR" <<'PY'
+import json, subprocess, sys
+with open("first.json") as stream:
+    plan = json.load(stream)
+ids = [item["id"] for item in plan["tests"]] if plan["mode"] == "prioritize" else []
+raise SystemExit(subprocess.call([sys.executable, "-m", "pytest", "-q", "--", *ids], cwd=sys.argv[1]))
+PY
+```
+
+For `full_suite` or any collection or ranking error, use the regular full
+suite. A short batch cannot certify a change. Only discoverable Python
+functions and class methods can be ranked. Non-Python doctests, dynamically
+generated tests, non-Python changes, and ignored work, build and dependency
+directories can be missed. Generated coverage is optional. The CLI does not
+collect it automatically.

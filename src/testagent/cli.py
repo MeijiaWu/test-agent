@@ -10,7 +10,6 @@ import argparse
 import json
 from pathlib import Path
 
-from .config import load
 
 TOY = Path(__file__).resolve().parents[2] / "examples" / "toyshop"
 
@@ -32,7 +31,25 @@ def main(argv=None):
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
     s.add_argument("--tasks", default="data/swt_lite.jsonl")
+    p = sub.add_parser("prioritize", help="rank a first batch of current pytest IDs")
+    p.add_argument("--base", type=Path, required=True)
+    p.add_argument("--head", type=Path, required=True)
+    p.add_argument("--tests", type=Path, required=True)
+    p.add_argument("--coverage", type=Path)
+    p.add_argument("--budget", type=int, default=10)
     a = ap.parse_args(argv)
+    if a.cmd == "prioritize":
+        from .priority import prioritize, read_ids
+
+        try:
+            coverage = json.loads(a.coverage.read_text()) if a.coverage else None
+            result = prioritize(a.base, a.head, read_ids(a.tests), a.budget, coverage)
+        except (OSError, ValueError, SyntaxError, TypeError, AttributeError) as exc:
+            p.error(str(exc))
+        print(json.dumps(result, indent=2))
+        return
+    from .config import load
+
     cfg = load(a.config, a.set)
 
     if a.cmd == "demo":
