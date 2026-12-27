@@ -1,0 +1,1058 @@
+[
+  {
+    "repo": "pallets/click",
+    "pr": 3924,
+    "base": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "merge": "998ed5e4a3bc439cbfc6ebfd5e6d41132a7b97f7",
+    "job_url": "https://github.com/pallets/click/actions/runs/48370253098/job/148540237416",
+    "test_count": 2728,
+    "coverage_available": true,
+    "ci_failures": [
+      "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[keyword]",
+      "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[non-identifier]"
+    ],
+    "cohort": "development",
+    "node_ids_sha256": "709fc5cbff6f0827baa42003158ddd7ba27a2155718042dafa42482b974472c6",
+    "seconds": {
+      "v1": [
+        1.15869,
+        0.96252,
+        0.88302
+      ],
+      "v2": [
+        0.93718,
+        1.06034,
+        1.06047
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "tests/test_options.py::test_flag_does_not_take_value[count]",
+        "tests/test_basic.py::test_boolean_switch_secondary_does_not_take_value",
+        "tests/test_options.py::test_invalid_option_start_character",
+        "tests/test_deprecations.py::test_unnormalized_explicit_name_deprecated[final-sigma]",
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[keyword]",
+        "tests/test_options.py::test_flag_does_not_take_value[flag]",
+        "tests/test_deprecations.py::test_unnormalized_explicit_name_deprecated[kelvin-sign]",
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[non-identifier]",
+        "tests/test_commands.py::test_auto_shorthelp",
+        "tests/test_deprecations.py::test_unnormalized_explicit_name_deprecated[mixed-case]"
+      ],
+      "first_pass": [
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[keyword]",
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[non-identifier]",
+        "tests/test_options.py::test_flag_group_competition_duplicate_option_name",
+        "tests/test_options.py::test_custom_type_flag_value_standalone_option[opt_params0-args0-None]",
+        "tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args0-None-EnumSentinel.FALSY_SENTINEL]",
+        "tests/test_options.py::test_duplicate_option_name_with_normalization",
+        "tests/test_deprecations.py::test_parameter_consume_value_override_deprecated[Argument]",
+        "tests/test_arguments.py::test_optional_before_required_variadic_is_ambiguous[args0-after-required]",
+        "tests/test_termui.py::test_prompt_required_with_required[False-True-None-prompt]",
+        "tests/test_options.py::test_boolean_switches_sharing_a_name[off-off]"
+      ],
+      "v2": [
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[keyword]",
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[non-identifier]",
+        "tests/test_options.py::test_flag_group_competition_duplicate_option_name",
+        "tests/test_options.py::test_custom_type_flag_value_standalone_option[opt_params0-args0-None]",
+        "tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args0-None-EnumSentinel.FALSY_SENTINEL]",
+        "tests/test_options.py::test_duplicate_option_name_with_normalization",
+        "tests/test_deprecations.py::test_parameter_consume_value_override_deprecated[Argument]",
+        "tests/test_arguments.py::test_optional_before_required_variadic_is_ambiguous[args0-after-required]",
+        "tests/test_termui.py::test_prompt_required_with_required[False-True-None-prompt]",
+        "tests/test_options.py::test_boolean_switches_sharing_a_name[off-off]"
+      ],
+      "codex": [
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[keyword]",
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[non-identifier]",
+        "tests/test_deprecations.py::test_parameter_consume_value_override_still_called",
+        "tests/test_shell_completion.py::test_chained",
+        "tests/test_commands.py::test_resilient_parsing_keeps_consumed_args",
+        "tests/test_arguments.py::test_variadic_then_optional_and_required[required-then-optional-one-value]",
+        "tests/test_shell_completion.py::test_chained_argument_nargs[second-value-prefix]",
+        "tests/test_options.py::test_multiple_option_with_optional_value",
+        "tests/test_imports.py::test_light_imports",
+        "tests/test_options.py::test_option_names_collide_after_normalization[secondary]"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[keyword]",
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[non-identifier]"
+      ],
+      "first_pass": [
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[keyword]",
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[non-identifier]"
+      ],
+      "v2": [
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[keyword]",
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[non-identifier]"
+      ],
+      "codex": [
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[keyword]",
+        "tests/test_deprecations.py::test_unusable_name_names_the_release_that_refuses_it[non-identifier]"
+      ]
+    }
+  },
+  {
+    "repo": "pallets/werkzeug",
+    "pr": 3357,
+    "base": "44be63c264ad63ac36fff2d8610086a609c629a8",
+    "merge": "cb851b08163cc90afffb17d6fe51ce90d30adea1",
+    "job_url": "https://github.com/pallets/werkzeug/actions/runs/51209072138/job/158170849045",
+    "test_count": 1017,
+    "coverage_available": false,
+    "ci_failures": [
+      "tests/test_wrappers.py::test_args_invalid_utf8"
+    ],
+    "cohort": "development",
+    "node_ids_sha256": "26ce6239af488dcd16426d7b41690f8ddc3cd1e5512ea2e54361036eb3c78268",
+    "seconds": {
+      "v1": [
+        0.37044,
+        0.38175,
+        0.34626
+      ],
+      "v2": [
+        0.25956,
+        0.198,
+        0.19517
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "tests/test_wrappers.py::test_args_invalid_utf8",
+        "tests/test_wrappers.py::test_query_string_is_bytes",
+        "tests/test_wrappers.py::test_shallow_mode",
+        "tests/test_wrappers.py::test_values",
+        "tests/test_wrappers.py::test_response_iter_wrapping",
+        "tests/test_wrappers.py::test_url_request_descriptors_query_quoting",
+        "tests/test_wrappers.py::test_response_init_status_empty_string",
+        "tests/test_wsgi.py::test_get_current_url_invalid_utf8",
+        "tests/test_wrappers.py::test_ranges",
+        "tests/test_wrappers.py::test_user_agent"
+      ],
+      "first_pass": [
+        "tests/test_wrappers.py::test_args_invalid_utf8",
+        "tests/test_wrappers.py::test_query_string_is_bytes",
+        "tests/test_wrappers.py::test_shallow_mode",
+        "tests/test_wrappers.py::test_url_request_descriptors_query_quoting",
+        "tests/test_wrappers.py::test_values",
+        "tests/test_wrappers.py::test_response_init_status_empty_string",
+        "tests/test_wrappers.py::test_response_iter_wrapping",
+        "tests/test_wrappers.py::test_user_agent",
+        "tests/test_wrappers.py::test_ranges",
+        "tests/test_wrappers.py::test_url_request_descriptors"
+      ],
+      "v2": [
+        "tests/test_wrappers.py::test_args_invalid_utf8",
+        "tests/test_wrappers.py::test_query_string_is_bytes",
+        "tests/test_wrappers.py::test_shallow_mode",
+        "tests/test_wrappers.py::test_url_request_descriptors_query_quoting",
+        "tests/test_wrappers.py::test_values",
+        "tests/test_wrappers.py::test_response_init_status_empty_string",
+        "tests/test_wrappers.py::test_response_iter_wrapping",
+        "tests/test_wrappers.py::test_user_agent",
+        "tests/test_wrappers.py::test_ranges",
+        "tests/test_wrappers.py::test_url_request_descriptors"
+      ],
+      "codex": [
+        "tests/test_wrappers.py::test_args_invalid_utf8",
+        "tests/test_wrappers.py::test_base_request",
+        "tests/test_wrappers.py::test_shallow_mode",
+        "tests/test_test.py::test_full_url_requests_with_args",
+        "tests/test_wrappers.py::test_values",
+        "tests/test_formparser.py::TestMultiPart::test_basic",
+        "tests/test_formparser.py::TestMultiPart::test_ie7_unc_path",
+        "tests/test_wsgi.py::test_get_current_url_invalid_utf8",
+        "tests/test_wrappers.py::test_query_string_is_bytes",
+        "tests/test_wrappers.py::test_url_request_descriptors_query_quoting"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "tests/test_wrappers.py::test_args_invalid_utf8"
+      ],
+      "first_pass": [
+        "tests/test_wrappers.py::test_args_invalid_utf8"
+      ],
+      "v2": [
+        "tests/test_wrappers.py::test_args_invalid_utf8"
+      ],
+      "codex": [
+        "tests/test_wrappers.py::test_args_invalid_utf8"
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15683,
+    "base": "430211f048985d5c8a09288b47066046703fc062",
+    "merge": "265b22f0ccf54b9838a2550740be7e3d3118941b",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/51011701092/job/157492880999",
+    "test_count": 4959,
+    "coverage_available": false,
+    "ci_failures": [
+      "testing/python/collect.py::TestModule::test_missing_third_party_import_keeps_old_hint",
+      "testing/python/collect.py::TestModule::test_module_shadowing_package_reports_conflict"
+    ],
+    "cohort": "development",
+    "node_ids_sha256": "112046187919fc51c0c59e267cde1d5b84057171a43774015929318064e45e77",
+    "seconds": {
+      "v1": [
+        1.98186,
+        2.13709,
+        1.88861
+      ],
+      "v2": [
+        1.1109,
+        1.11858,
+        0.86664
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "testing/python/collect.py::TestModule::test_duplicate_package_init_hint",
+        "testing/python/collect.py::TestModule::test_module_shadowing_package_reports_conflict",
+        "testing/python/collect.py::TestModule::test_importlib_mode_skips_parent_package_hint",
+        "testing/test_doctest.py::TestDoctests::test_doctest_namespace_shadow_warning_warns[append-[pytest]\\npythonpath = src\\n-src/beta/beta.py-src]",
+        "testing/python/collect.py::TestModule::test_missing_third_party_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_package_init_missing_import_keeps_old_hint",
+        "testing/test_doctest.py::TestDoctests::test_doctest_namespace_shadow_warning_warns[prepend--alpha/alpha.py-.]",
+        "testing/acceptance_test.py::test_doctest_and_normal_imports_with_importlib",
+        "testing/test_collection.py::test_namespace_packages[append]",
+        "testing/test_doctest.py::TestDoctests::test_doctest_namespace_shadow_warning_consider_namespace_packages"
+      ],
+      "first_pass": [
+        "testing/python/collect.py::TestModule::test_module_shadowing_package_reports_conflict",
+        "testing/python/collect.py::TestModule::test_missing_third_party_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_package_init_missing_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_importlib_mode_skips_parent_package_hint",
+        "testing/python/collect.py::TestModule::test_duplicate_package_init_hint",
+        "testing/python/collect.py::TestModule::test_invalid_test_module_name",
+        "testing/python/collect.py::TestModule::test_import_duplicate",
+        "testing/python/collect.py::TestConftestCustomization::test_issue2369_collect_module_fileext",
+        "testing/python/collect.py::test_package_collection_init_given_as_argument",
+        "testing/python/collect.py::TestTracebackCutting::test_filter_traceback_path_no_longer_valid"
+      ],
+      "v2": [
+        "testing/python/collect.py::TestModule::test_module_shadowing_package_reports_conflict",
+        "testing/python/collect.py::TestModule::test_missing_third_party_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_package_init_missing_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_importlib_mode_skips_parent_package_hint",
+        "testing/python/collect.py::TestModule::test_duplicate_package_init_hint",
+        "testing/python/collect.py::TestModule::test_invalid_test_module_name",
+        "testing/python/collect.py::TestModule::test_import_duplicate",
+        "testing/python/collect.py::TestConftestCustomization::test_issue2369_collect_module_fileext",
+        "testing/python/collect.py::test_package_collection_init_given_as_argument",
+        "testing/python/collect.py::TestTracebackCutting::test_filter_traceback_path_no_longer_valid"
+      ],
+      "codex": [
+        "testing/python/collect.py::TestModule::test_missing_third_party_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_module_shadowing_package_reports_conflict",
+        "testing/python/collect.py::TestModule::test_duplicate_package_init_hint",
+        "testing/python/collect.py::TestModule::test_package_init_missing_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_importlib_mode_skips_parent_package_hint",
+        "testing/acceptance_test.py::TestInvocationVariants::test_pyargs_importerror",
+        "testing/python/collect.py::TestModule::test_invalid_test_module_name",
+        "testing/python/collect.py::TestModule::test_show_traceback_import_error[0]",
+        "testing/python/collect.py::TestModule::test_show_traceback_import_error[1]",
+        "testing/python/collect.py::TestModule::test_show_traceback_import_error[2]"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "testing/python/collect.py::TestModule::test_missing_third_party_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_module_shadowing_package_reports_conflict"
+      ],
+      "first_pass": [
+        "testing/python/collect.py::TestModule::test_missing_third_party_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_module_shadowing_package_reports_conflict"
+      ],
+      "v2": [
+        "testing/python/collect.py::TestModule::test_missing_third_party_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_module_shadowing_package_reports_conflict"
+      ],
+      "codex": [
+        "testing/python/collect.py::TestModule::test_missing_third_party_import_keeps_old_hint",
+        "testing/python/collect.py::TestModule::test_module_shadowing_package_reports_conflict"
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15055,
+    "base": "ef6c8c7141c483358dadbcf7315b472a10535e83",
+    "merge": "8bc597e16ccda9140ba814cd81df25e79f781d27",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/51143810462/job/157946541992",
+    "test_count": 5006,
+    "coverage_available": false,
+    "ci_failures": [
+      "testing/python/show_fixtures_per_test.py::test_doctest_items"
+    ],
+    "cohort": "development",
+    "node_ids_sha256": "cf7c0ecb2d4d96dfd1887c30567834ec75615a5226485830b9c0aab36c3a210f",
+    "seconds": {
+      "v1": [
+        2.29778,
+        2.10348,
+        1.67653
+      ],
+      "v2": [
+        1.16332,
+        0.93645,
+        0.89732
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "testing/python/show_fixtures_per_test.py::test_doctest_items",
+        "testing/python/show_fixtures_per_test.py::test_verbose_include_private_fixtures_and_loc",
+        "testing/python/show_fixtures_per_test.py::test_autouse_fixtures",
+        "testing/python/show_fixtures_per_test.py::test_fixtures_in_conftest",
+        "testing/python/show_fixtures_per_test.py::test_fixtures_in_module",
+        "testing/python/show_fixtures_per_test.py::test_multiline_docstring_in_module",
+        "testing/python/show_fixtures_per_test.py::test_should_not_show_direct_param_fixtures",
+        "testing/python/show_fixtures_per_test.py::test_should_show_fixtures_used_by_test",
+        "testing/python/show_fixtures_per_test.py::test_should_show_no_output_when_zero_items",
+        "testing/python/show_fixtures_per_test.py::test_should_show_parametrized_fixtures_used_by_test"
+      ],
+      "first_pass": [
+        "testing/python/show_fixtures_per_test.py::test_doctest_items",
+        "testing/python/show_fixtures_per_test.py::test_verbose_include_private_fixtures_and_loc",
+        "testing/python/show_fixtures_per_test.py::test_autouse_fixtures",
+        "testing/python/show_fixtures_per_test.py::test_fixtures_in_conftest",
+        "testing/python/show_fixtures_per_test.py::test_fixtures_in_module",
+        "testing/python/show_fixtures_per_test.py::test_multiline_docstring_in_module",
+        "testing/python/show_fixtures_per_test.py::test_should_not_show_direct_param_fixtures",
+        "testing/python/show_fixtures_per_test.py::test_should_show_fixtures_used_by_test",
+        "testing/python/show_fixtures_per_test.py::test_should_show_no_output_when_zero_items",
+        "testing/python/show_fixtures_per_test.py::test_should_show_parametrized_fixtures_used_by_test"
+      ],
+      "v2": [
+        "testing/python/show_fixtures_per_test.py::test_doctest_items",
+        "testing/python/show_fixtures_per_test.py::test_verbose_include_private_fixtures_and_loc",
+        "testing/python/show_fixtures_per_test.py::test_autouse_fixtures",
+        "testing/python/show_fixtures_per_test.py::test_fixtures_in_conftest",
+        "testing/python/show_fixtures_per_test.py::test_fixtures_in_module",
+        "testing/python/show_fixtures_per_test.py::test_multiline_docstring_in_module",
+        "testing/python/show_fixtures_per_test.py::test_should_not_show_direct_param_fixtures",
+        "testing/python/show_fixtures_per_test.py::test_should_show_fixtures_used_by_test",
+        "testing/python/show_fixtures_per_test.py::test_should_show_no_output_when_zero_items",
+        "testing/python/show_fixtures_per_test.py::test_should_show_parametrized_fixtures_used_by_test"
+      ],
+      "codex": [
+        "testing/python/show_fixtures_per_test.py::test_doctest_items",
+        "testing/python/show_fixtures_per_test.py::test_autouse_fixtures",
+        "testing/python/show_fixtures_per_test.py::test_should_show_parametrized_fixtures_used_by_test",
+        "testing/python/show_fixtures_per_test.py::test_verbose_include_private_fixtures_and_loc",
+        "testing/python/show_fixtures_per_test.py::test_fixtures_in_conftest",
+        "testing/python/show_fixtures_per_test.py::test_should_show_fixtures_used_by_test",
+        "testing/python/show_fixtures_per_test.py::test_fixtures_in_module",
+        "testing/python/show_fixtures_per_test.py::test_multiline_docstring_in_module",
+        "testing/python/show_fixtures_per_test.py::test_verbose_include_multiline_docstring",
+        "testing/python/show_fixtures_per_test.py::test_should_not_show_direct_param_fixtures"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "testing/python/show_fixtures_per_test.py::test_doctest_items"
+      ],
+      "first_pass": [
+        "testing/python/show_fixtures_per_test.py::test_doctest_items"
+      ],
+      "v2": [
+        "testing/python/show_fixtures_per_test.py::test_doctest_items"
+      ],
+      "codex": [
+        "testing/python/show_fixtures_per_test.py::test_doctest_items"
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15585,
+    "base": "29fb1dbcbb1355b15a60022a5670f3c8620789f8",
+    "merge": "da48bcb8d410fbba28cc9f86a4dec82b0a0bee9f",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/48813704068/job/150083972284",
+    "test_count": 4879,
+    "coverage_available": false,
+    "ci_failures": [
+      "testing/test_runner.py::test_pytest_xfail_pytrace_false",
+      "testing/test_runner.py::test_pytest_xfail_pytrace_true"
+    ],
+    "cohort": "diagnostic",
+    "node_ids_sha256": "52e8610f6855594b10ae5e1963da12b255b0de10b2a31a76e7d50d73f7c9cde0",
+    "seconds": {
+      "v1": [
+        2.19821,
+        1.96739,
+        1.77994
+      ],
+      "v2": [
+        0.93455,
+        1.38683,
+        0.92148
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "testing/test_runner.py::test_pytest_xfail_pytrace_false",
+        "testing/test_runner.py::test_pytest_xfail_pytrace_true",
+        "testing/test_runner.py::TestReportContents::test_longrepr_type",
+        "testing/test_runner.py::test_pytest_fail_notrace_collection",
+        "testing/test_runner.py::test_pytest_fail_notrace_non_ascii",
+        "testing/test_runner.py::test_pytest_fail_notrace_runtest",
+        "testing/test_runner.py::test_store_except_info_on_error",
+        "testing/test_runner.py::test_callinfo",
+        "testing/test_runner.py::test_outcome_exception_bad_msg",
+        "testing/test_runner.py::TestSetupState::test_setup_fails_and_failure_is_cached"
+      ],
+      "first_pass": [
+        "testing/test_runner.py::test_pytest_xfail_pytrace_false",
+        "testing/test_runner.py::test_pytest_xfail_pytrace_true",
+        "testing/test_runner.py::TestReportContents::test_longrepr_type",
+        "testing/test_runner.py::test_pytest_fail_notrace_collection",
+        "testing/test_runner.py::test_pytest_fail_notrace_runtest",
+        "testing/test_runner.py::test_pytest_fail_notrace_non_ascii",
+        "testing/test_runner.py::test_store_except_info_on_error",
+        "testing/test_runner.py::test_callinfo",
+        "testing/test_runner.py::test_outcome_exception_bad_msg",
+        "testing/test_runner.py::TestSetupState::test_setup_fails_and_failure_is_cached"
+      ],
+      "v2": [
+        "testing/test_runner.py::test_pytest_xfail_pytrace_false",
+        "testing/test_runner.py::test_pytest_xfail_pytrace_true",
+        "testing/test_runner.py::TestReportContents::test_longrepr_type",
+        "testing/test_runner.py::test_pytest_fail_notrace_collection",
+        "testing/test_runner.py::test_pytest_fail_notrace_runtest",
+        "testing/test_runner.py::test_pytest_fail_notrace_non_ascii",
+        "testing/test_runner.py::test_store_except_info_on_error",
+        "testing/test_runner.py::test_callinfo",
+        "testing/test_runner.py::test_outcome_exception_bad_msg",
+        "testing/test_runner.py::TestSetupState::test_setup_fails_and_failure_is_cached"
+      ],
+      "codex": [
+        "testing/test_runner.py::test_pytest_xfail_pytrace_false",
+        "testing/test_runner.py::test_pytest_xfail_pytrace_true",
+        "testing/test_skipping.py::TestXFail::test_xfail_imperative",
+        "testing/test_skipping.py::TestXFail::test_xfail_imperative_in_setup_function",
+        "testing/test_skipping.py::TestXFail::test_xfail_not_run_does_not_format_traceback",
+        "testing/test_runner.py::test_pytest_fail",
+        "testing/test_runner.py::test_pytest_fail_notrace_runtest",
+        "testing/test_terminal.py::test_xfail_tb_true",
+        "testing/test_terminal.py::test_xfail_tb_default",
+        "testing/test_terminal.py::test_xfail_tb_line"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "testing/test_runner.py::test_pytest_xfail_pytrace_false",
+        "testing/test_runner.py::test_pytest_xfail_pytrace_true"
+      ],
+      "first_pass": [
+        "testing/test_runner.py::test_pytest_xfail_pytrace_false",
+        "testing/test_runner.py::test_pytest_xfail_pytrace_true"
+      ],
+      "v2": [
+        "testing/test_runner.py::test_pytest_xfail_pytrace_false",
+        "testing/test_runner.py::test_pytest_xfail_pytrace_true"
+      ],
+      "codex": [
+        "testing/test_runner.py::test_pytest_xfail_pytrace_false",
+        "testing/test_runner.py::test_pytest_xfail_pytrace_true"
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15548,
+    "base": "26a3e489cd504a7302540d0fd929fa91c54b0b20",
+    "merge": "d8c5f05a25428eeeaf1f777024943c3f306a9fd7",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/47758269378/job/146426675432",
+    "test_count": 4873,
+    "coverage_available": false,
+    "ci_failures": [
+      "testing/test_pytester.py::test_popen_explicit_env",
+      "testing/test_pytester.py::test_pytester_assert_outcomes_warnings"
+    ],
+    "cohort": "diagnostic",
+    "node_ids_sha256": "c078e1368dfcdcc7e78617f0492411cbb358238cf56d81dadaa1f6f707036745",
+    "seconds": {
+      "v1": [
+        2.09979,
+        1.86546,
+        1.97147
+      ],
+      "v2": [
+        0.84238,
+        0.86066,
+        0.90521
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "testing/test_pytester.py::test_popen_explicit_env",
+        "testing/test_pytester.py::test_popen_stdin_bytes",
+        "testing/test_pytester.py::test_popen_stdin_pipe",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_spawn_uses_tmphome",
+        "testing/test_pytester.py::test_pytest_addopts_before_pytester",
+        "testing/test_pytester.py::test_pytester_subprocess_with_non_string_plugins",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_pytester_run_no_timeout",
+        "testing/test_pytester.py::test_pytester_run_timeout_expires"
+      ],
+      "first_pass": [
+        "testing/test_pytester.py::test_popen_explicit_env",
+        "testing/test_pytester.py::test_popen_stdin_bytes",
+        "testing/test_pytester.py::test_popen_stdin_pipe",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_pytest_addopts_before_pytester",
+        "testing/test_pytester.py::test_spawn_uses_tmphome",
+        "testing/test_pytester.py::test_pytester_subprocess_with_non_string_plugins",
+        "testing/test_pytester.py::test_pytester_run_no_timeout",
+        "testing/test_pytester.py::test_pytester_subprocess",
+        "testing/test_pytester.py::test_pytester_subprocess_with_string_plugins"
+      ],
+      "v2": [
+        "testing/test_pytester.py::test_popen_explicit_env",
+        "testing/test_pytester.py::test_popen_stdin_bytes",
+        "testing/test_pytester.py::test_popen_stdin_pipe",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_pytest_addopts_before_pytester",
+        "testing/test_pytester.py::test_spawn_uses_tmphome",
+        "testing/test_pytester.py::test_pytester_subprocess_with_non_string_plugins",
+        "testing/test_pytester.py::test_pytester_run_no_timeout",
+        "testing/test_pytester.py::test_pytester_subprocess",
+        "testing/test_pytester.py::test_pytester_subprocess_with_string_plugins"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_popen_explicit_env",
+        "testing/test_pytester.py::test_popen_stdin_pipe",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_popen_stdin_bytes",
+        "testing/acceptance_test.py::test_no_brokenpipeerror_message",
+        "testing/test_pytester.py::test_run_stdin",
+        "testing/test_pytester.py::test_pytester_subprocess",
+        "testing/test_pytester.py::test_pytester_subprocess_with_string_plugins",
+        "testing/test_pytester.py::test_pytester_subprocess_via_runpytest_arg",
+        "testing/acceptance_test.py::TestInvocationVariants::test_cmdline_python_package"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "testing/test_pytester.py::test_popen_explicit_env",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+      ],
+      "first_pass": [
+        "testing/test_pytester.py::test_popen_explicit_env"
+      ],
+      "v2": [
+        "testing/test_pytester.py::test_popen_explicit_env"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_popen_explicit_env"
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15546,
+    "base": "26a3e489cd504a7302540d0fd929fa91c54b0b20",
+    "merge": "ad0fed9679b7a320b5f01cdd3b07310e61298aab",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/47671051809/job/146150136025",
+    "test_count": 4873,
+    "coverage_available": false,
+    "ci_failures": [
+      "testing/test_collection.py::test_multiple_file_args_reuse_parent_dir_collection"
+    ],
+    "cohort": "diagnostic",
+    "node_ids_sha256": "1137905738bfe52fa8c2976bb27f5e792453ff485d2ed494d79817ea4a227eea",
+    "seconds": {
+      "v1": [
+        1.7922,
+        1.87685,
+        1.94788
+      ],
+      "v2": [
+        0.77368,
+        1.12246,
+        1.03005
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "testing/test_collection.py::test_multiple_file_args_reuse_parent_dir_collection",
+        "testing/test_collection.py::test_do_not_collect_symlink_siblings",
+        "testing/test_collection.py::test_collect_short_file_windows_multi_level_symlink",
+        "testing/test_collection.py::test_collect_short_file_windows",
+        "testing/test_pathlib.py::test_samefile_nofollow_zero_file_id",
+        "testing/test_collection.py::test_collect_sub_with_symlinks[False]",
+        "testing/test_collection.py::TestSession::test_collect_custom_nodes_multi_id",
+        "testing/test_collection.py::TestCollector::test_getcustomfile_roundtrip",
+        "testing/test_collection.py::test_exit_on_collection_with_maxfail_smaller_than_n_errors",
+        "testing/test_collection.py::test_collect_handles_raising_on_dunder_class"
+      ],
+      "first_pass": [
+        "testing/test_collection.py::test_multiple_file_args_reuse_parent_dir_collection",
+        "testing/test_collection.py::test_do_not_collect_symlink_siblings",
+        "testing/test_collection.py::test_collect_short_file_windows_multi_level_symlink",
+        "testing/test_collection.py::test_collect_short_file_windows",
+        "testing/test_collection.py::test_collect_sub_with_symlinks[False]",
+        "testing/test_collection.py::TestCollector::test_getcustomfile_roundtrip",
+        "testing/test_collection.py::test_exit_on_collection_with_maxfail_smaller_than_n_errors",
+        "testing/test_collection.py::TestCustomConftests::test_pytest_fs_collect_hooks_are_seen",
+        "testing/test_collection.py::test_fscollector_from_parent",
+        "testing/test_collection.py::test_collector_respects_tbstyle"
+      ],
+      "v2": [
+        "testing/test_collection.py::test_multiple_file_args_reuse_parent_dir_collection",
+        "testing/test_collection.py::test_do_not_collect_symlink_siblings",
+        "testing/test_collection.py::test_collect_short_file_windows_multi_level_symlink",
+        "testing/test_collection.py::test_collect_short_file_windows",
+        "testing/test_collection.py::test_collect_sub_with_symlinks[False]",
+        "testing/test_collection.py::TestCollector::test_getcustomfile_roundtrip",
+        "testing/test_collection.py::test_exit_on_collection_with_maxfail_smaller_than_n_errors",
+        "testing/test_collection.py::TestCustomConftests::test_pytest_fs_collect_hooks_are_seen",
+        "testing/test_collection.py::test_fscollector_from_parent",
+        "testing/test_collection.py::test_collector_respects_tbstyle"
+      ],
+      "codex": [
+        "testing/test_collection.py::test_multiple_file_args_reuse_parent_dir_collection",
+        "testing/test_collection.py::TestOverlappingCollectionArguments::test_complex_combined_handling",
+        "testing/test_collection.py::test_collect_short_file_windows",
+        "testing/test_conftest.py::test_fixture_closure_order_independence_with_parametrize",
+        "testing/test_collection.py::test_collect_pkg_init_and_file_in_args",
+        "testing/test_collection.py::test_collect_short_file_windows_multi_level_symlink",
+        "testing/acceptance_test.py::TestGeneralUsage::test_not_collectable_arguments",
+        "testing/test_collection.py::test_do_not_collect_symlink_siblings",
+        "testing/test_mark.py::TestFunctional::test_reevaluate_dynamic_expr",
+        "testing/test_session.py::test_collection_args_do_not_duplicate_modules"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "testing/test_collection.py::test_multiple_file_args_reuse_parent_dir_collection"
+      ],
+      "first_pass": [
+        "testing/test_collection.py::test_multiple_file_args_reuse_parent_dir_collection"
+      ],
+      "v2": [
+        "testing/test_collection.py::test_multiple_file_args_reuse_parent_dir_collection"
+      ],
+      "codex": [
+        "testing/test_collection.py::test_multiple_file_args_reuse_parent_dir_collection"
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15532,
+    "base": "f0b067d1921ab1fcb96aa484aa9ce0574e1fe8c0",
+    "merge": "986333a501e4b1c3a09066e9cd09cbe5b7b9c3bb",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/47281420367/job/144867871504",
+    "test_count": 4872,
+    "coverage_available": false,
+    "ci_failures": [
+      "testing/test_assertion.py::TestAssert_reprcompare::test_different_types",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_summary",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_text_diff",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing_when_prefix_differs",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_verbose",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_multiline_text_diff",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_multiline_text_diff_block",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_multiline_text_diff_block_preserves_blank_lines",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_single_line_text_diff_block",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_bytes_diff_normal",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_bytes_diff_verbose",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_list",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_iterable_full_diff[lists]",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_iterable_full_diff[dicts]",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_iterable_full_diff[sets]",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_iterable_quiet",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_list_different_lengths",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_list_wrap_for_multiple_lines",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_list_wrap_for_width_rewrap_same_length",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_list_dont_wrap_strings",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_dict_wrap",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_dict",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_dict_omitting",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_dict_omitting_with_verbosity_1",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_dict_omitting_with_verbosity_2",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_dict_different_items",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_mapping_different_items",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_stdlib_mapping_types[mappingproxy]",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_stdlib_mapping_types[chainmap]",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_stdlib_mapping_types[userdict]",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_mapping_with_own_key_equivalence",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_sequence_different_items",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_set",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_frozenzet",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_Sequence",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_list_tuples",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_list_bad_repr",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_one_repr_empty",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_repr_no_exc",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_unicode",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_nonascii_text",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_mojibake",
+      "testing/test_assertion.py::TestAssert_reprcompare::test_nfc_nfd_same_string",
+      "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_attrs",
+      "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_attrs_recursive",
+      "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_attrs_recursive_verbose",
+      "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_attrs_verbose",
+      "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_attrs_with_attribute_comparison_off",
+      "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_comparing_two_different_attrs_classes",
+      "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_attrs_with_auto_detect_and_custom_eq",
+      "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_attrs_with_custom_eq",
+      "testing/test_assertion.py::TestAssert_reprcompare_namedtuple::test_namedtuple",
+      "testing/test_assertion.py::TestAssert_reprcompare_namedtuple::test_comparing_two_different_namedtuple",
+      "testing/test_assertion.py::TestAssertReprCompareDispatcher::test_both_limits_truncate_without_formatting_everything",
+      "testing/test_assertion.py::TestAssertReprCompareDispatcher::test_chars_only_budget_still_truncates",
+      "testing/test_assertion.py::TestAssertReprCompareDispatcher::test_lines_only_budget_still_truncates",
+      "testing/test_assertion.py::test_reprcompare_notin",
+      "testing/test_assertion.py::test_reprcompare_notin_nontext",
+      "testing/test_assertion.py::test_reprcompare_notin_long_text",
+      "testing/test_assertion.py::test_reprcompare_whitespaces",
+      "testing/test_assertion.py::test_exit_from_assertrepr_compare",
+      "testing/test_assertion.py::test_exception_before_first_yield_emits_summary_and_notice",
+      "testing/test_assertion.py::test_reprcompare_verbose_long",
+      "testing/test_assertrewrite.py::TestAssertionRewrite::test_assertrepr_compare_same_width",
+      "testing/test_assertion.py::TestImportHookInstallation::test_rewrite_assertions_pytester_plugin"
+    ],
+    "cohort": "diagnostic",
+    "node_ids_sha256": "73e95312a8bb0ab5b491259505ba1cfd16f6de8018d28e1383ea1ebfb225e829",
+    "seconds": {
+      "v1": [
+        1.69183,
+        1.79591,
+        2.08145
+      ],
+      "v2": [
+        0.73938,
+        0.90724,
+        1.03531
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "testing/test_assertion.py::test_assertion_summary_uses_terminal_width[200-200]",
+        "testing/test_assertion.py::test_assertion_summary_uses_terminal_width[40-80]",
+        "testing/test_assertion.py::test_fine_grained_assertion_verbosity",
+        "testing/test_pathlib.py::TestNamespacePackages::test_ns_multiple_levels_import_rewrite_assertions",
+        "testing/test_assertion.py::TestAssertReprCompareDispatcher::test_no_terminalreporter_uses_plaintext_highlighter",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_diff_budget_caps_ndiff_input",
+        "testing/test_assertion.py::test_compare_eq_cls_no_comparable_fields",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_dict_extra_items_bounded_under_budget",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_dict_extra_items_small_keeps_pformat_block",
+        "testing/test_assertion.py::test_reprcompare_notin_nontext"
+      ],
+      "first_pass": [
+        "testing/test_assertion.py::test_assertion_summary_uses_terminal_width[200-200]",
+        "testing/test_assertion.py::test_assertion_summary_uses_terminal_width[40-80]",
+        "testing/test_assertion.py::TestAssertReprCompareDispatcher::test_no_terminalreporter_uses_plaintext_highlighter",
+        "testing/test_assertion.py::test_reprcompare_notin_nontext",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_dict_extra_items_small_keeps_pformat_block",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_dict_extra_items_bounded_under_budget",
+        "testing/test_assertion.py::test_compare_eq_cls_no_comparable_fields",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_diff_budget_caps_ndiff_input",
+        "testing/test_assertion.py::TestTruncateExplanation::test_truncates_at_1_line_when_first_line_is_GT_max_chars",
+        "testing/test_assertion.py::TestTruncateExplanation::test_truncates_at_4_lines_when_first_4_lines_are_GT_max_chars"
+      ],
+      "v2": [
+        "testing/test_assertion.py::test_reprcompare_notin_nontext",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_list_wrap_for_width_rewrap_same_length",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing",
+        "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_attrs_recursive_verbose",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing_when_prefix_differs",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_iterable_full_diff[dicts]",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_mapping_different_items",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_mapping_with_own_key_equivalence",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_list_dont_wrap_strings",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_iterable_quiet"
+      ],
+      "codex": [
+        "testing/test_assertion.py::TestAssert_reprcompare::test_different_types",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_summary",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_diff",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing_when_prefix_differs",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_verbose",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_multiline_text_diff",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_multiline_text_diff_block",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_multiline_text_diff_block_preserves_blank_lines"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "testing/test_assertion.py::test_reprcompare_notin_nontext"
+      ],
+      "first_pass": [
+        "testing/test_assertion.py::test_reprcompare_notin_nontext"
+      ],
+      "v2": [
+        "testing/test_assertion.py::TestAssert_reprcompare::test_iterable_full_diff[dicts]",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_iterable_quiet",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_list_dont_wrap_strings",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_list_wrap_for_width_rewrap_same_length",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_mapping_different_items",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_mapping_with_own_key_equivalence",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing_when_prefix_differs",
+        "testing/test_assertion.py::TestAssert_reprcompare_attrsclass::test_attrs_recursive_verbose",
+        "testing/test_assertion.py::test_reprcompare_notin_nontext"
+      ],
+      "codex": [
+        "testing/test_assertion.py::TestAssert_reprcompare::test_different_types",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_multiline_text_diff",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_multiline_text_diff_block",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_multiline_text_diff_block_preserves_blank_lines",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_summary",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_diff",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_trailing_when_prefix_differs",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_text_skipping_verbose"
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15521,
+    "base": "f0b067d1921ab1fcb96aa484aa9ce0574e1fe8c0",
+    "merge": "f5e1d950aedf5b73405325e326d8199e21952863",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46895505617/job/143511106452",
+    "test_count": 4914,
+    "coverage_available": false,
+    "ci_failures": [
+      "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code"
+    ],
+    "cohort": "holdout",
+    "node_ids_sha256": "9e5745877065f5d48264c80b310706cdb968ff115f14ab9a11b2eb8285f8e634",
+    "seconds": {
+      "v1": [
+        2.88471,
+        2.66176,
+        2.34505
+      ],
+      "v2": [
+        1.86435,
+        1.66142,
+        1.51533
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "testing/test_nodes.py::test_node_direct_construction_deprecated",
+        "testing/test_pluginmanager.py::TestPytestPluginManagerBootstrapping::test_plugin_prevent_register_stepwise_on_cacheprovider_unregister",
+        "testing/test_config.py::TestProgName::test_console_main_deprecated",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Cache]",
+        "testing/deprecated_test.py::test_runtime_final_forwards_init_subclass_kwargs",
+        "testing/deprecated_test.py::test_runtime_final_preserves_existing_init_subclass",
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code",
+        "testing/deprecated_test.py::test_all_exported_final_classes_have_runtime_check",
+        "testing/deprecated_test.py::test_runtime_final_preserves_inherited_init_subclass",
+        "testing/deprecated_test.py::test_subclassing_non_final_class_is_not_deprecated"
+      ],
+      "v2": [
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Cache]",
+        "testing/deprecated_test.py::test_runtime_final_forwards_init_subclass_kwargs",
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code",
+        "testing/deprecated_test.py::test_runtime_final_preserves_existing_init_subclass",
+        "testing/deprecated_test.py::test_all_exported_final_classes_have_runtime_check",
+        "testing/deprecated_test.py::test_subclassing_non_final_class_is_not_deprecated",
+        "testing/deprecated_test.py::test_runtime_final_preserves_inherited_init_subclass",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[CallInfo]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[CollectReport]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Config]"
+      ],
+      "codex": [
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code",
+        "testing/deprecated_test.py::test_all_exported_final_classes_have_runtime_check",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Session]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Dir]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[RaisesGroup]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[RaisesExc]",
+        "testing/deprecated_test.py::test_runtime_final_preserves_existing_init_subclass",
+        "testing/deprecated_test.py::test_runtime_final_forwards_init_subclass_kwargs",
+        "testing/deprecated_test.py::test_runtime_final_preserves_inherited_init_subclass",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[ExceptionInfo]"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code"
+      ],
+      "v2": [
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code"
+      ],
+      "codex": [
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code"
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15516,
+    "base": "f0b067d1921ab1fcb96aa484aa9ce0574e1fe8c0",
+    "merge": "3cbe5bef5752b44d35cb2d6f4fdfc2fac78e49af",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46574865491/job/142394881682",
+    "test_count": 4872,
+    "coverage_available": false,
+    "ci_failures": [
+      "testing/test_pytester.py::test_popen_honors_explicit_env",
+      "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+      "testing/test_pytester.py::test_pytester_outcomes_with_multiple_errors"
+    ],
+    "cohort": "holdout",
+    "node_ids_sha256": "f808f94b69da02cc5a6c0d68a0443edd742c4fb8dad9b25e1d572566fce566d6",
+    "seconds": {
+      "v1": [
+        2.42435,
+        2.30116,
+        2.23825
+      ],
+      "v2": [
+        1.0806,
+        0.91732,
+        0.91161
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env",
+        "testing/python/fixtures.py::TestRequestBasic::test_getfixturevalue_teardown",
+        "testing/python/metafunc.py::TestMetafunc::test_parametrize_request_name",
+        "testing/test_pytester.py::TestSysModulesSnapshot::test_remove_added",
+        "testing/test_pytester.py::test_spawn_uses_tmphome",
+        "testing/test_pytester.py::test_pytester_subprocess_with_non_string_plugins",
+        "testing/test_pytester.py::test_pytest_addopts_before_pytester",
+        "testing/test_pytester.py::test_assert_outcomes_after_pytest_error",
+        "testing/test_pytester.py::test_pytester_assert_outcomes_warnings"
+      ],
+      "v2": [
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env",
+        "testing/test_pytester.py::TestSysModulesSnapshot::test_remove_added",
+        "testing/test_pytester.py::test_pytest_addopts_before_pytester",
+        "testing/test_pytester.py::test_spawn_uses_tmphome",
+        "testing/test_pytester.py::test_pytester_subprocess_with_non_string_plugins",
+        "testing/test_pytester.py::test_assert_outcomes_after_pytest_error",
+        "testing/test_pytester.py::test_pytester_assert_outcomes_warnings",
+        "testing/test_pytester.py::test_pytester_with_doctest",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_popen_honors_explicit_env",
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_popen_stdin_bytes",
+        "testing/test_pytester.py::test_popen_stdin_pipe",
+        "testing/acceptance_test.py::test_no_brokenpipeerror_message",
+        "testing/test_pytester.py::test_run_stdin",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "testing/test_pytester.py::test_run_utf8_output",
+        "testing/test_pytester.py::test_run_undecodable_output"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "testing/python/fixtures.py::TestRequestBasic::test_getfixturevalue_teardown",
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env"
+      ],
+      "v2": [
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env"
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15497,
+    "base": "c9681d290148940d1c21959f40e51b698e92dacb",
+    "merge": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46246153648/job/141293748803",
+    "test_count": 4867,
+    "coverage_available": false,
+    "ci_failures": [
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+    ],
+    "cohort": "holdout",
+    "node_ids_sha256": "2013284b0c4980d388e4f702f298ffb0cd7acb5c9469993c85567d382fce0507",
+    "seconds": {
+      "v1": [
+        2.33589,
+        1.8878,
+        1.96262
+      ],
+      "v2": [
+        0.94343,
+        0.79862,
+        0.95506
+      ]
+    },
+    "predictions": {
+      "v1": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "testing/test_pytester.py::test_pytester_with_doctest",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_pytester_runs_with_plugin",
+        "testing/test_pytester.py::test_make_hook_recorder",
+        "testing/test_pytester.py::TestSysPathsSnapshot::test_preserve_container[meta_path]",
+        "testing/test_pytester.py::test_unicode_args",
+        "testing/test_pytester.py::test_pytester_subprocess_via_runpytest_arg",
+        "testing/test_pytester.py::TestSysPathsSnapshot::test_restore[meta_path]"
+      ],
+      "v2": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "testing/test_pytester.py::test_pytester_with_doctest",
+        "testing/test_pytester.py::test_pytester_runs_with_plugin",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_unicode_args",
+        "testing/test_pytester.py::TestSysPathsSnapshot::test_preserve_container[meta_path]",
+        "testing/test_pytester.py::test_make_hook_recorder",
+        "testing/test_pytester.py::test_pytester_subprocess_via_runpytest_arg",
+        "testing/test_pytester.py::test_pytester_assert_outcomes_warnings"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_pytester_with_doctest",
+        "testing/test_pytester.py::test_pytester_subprocess_via_runpytest_arg",
+        "testing/test_pytester.py::test_pytester_runs_with_plugin",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_tmpdir.py::test_tmp_path_fixture",
+        "testing/test_tmpdir.py::TestConfigTmpPath::test_getbasetemp_custom_removes_old",
+        "testing/code/test_excinfo.py::test_cwd_deleted",
+        "testing/python/fixtures.py::TestRequestBasic::test_getfixturevalue_teardown_previously_requested_does_not_warn"
+      ]
+    },
+    "local_failures": {
+      "v1": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      ],
+      "v2": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      ]
+    }
+  }
+]
