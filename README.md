@@ -218,3 +218,5 @@ functions and class methods can be ranked. Non-Python doctests, dynamically
 generated tests, non-Python changes, and ignored work, build and dependency
 directories can be missed. Generated coverage is optional. The CLI does not
 collect it automatically.
+
+See [the four-PR comparison](docs/priority.md) for test IDs, selection budgets and limitations.
