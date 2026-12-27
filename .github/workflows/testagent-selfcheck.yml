@@ -1,0 +1,105 @@
+name: TestAgent isolated self-check
+
+on:
+  push:
+    branches: ['exp/testagent-selftest-20261227']
+    paths: ['.github/workflows/testagent-selfcheck.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  self-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: python -m pip install -e '.[dev]'
+      - name: Test the original agent
+        run: |
+          set -eo pipefail
+          python -m pytest -q tests | tee "$RUNNER_TEMP/test-results.log"
+          echo "### TestAgent unit tests" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 1 "$RUNNER_TEMP/test-results.log" >> "$GITHUB_STEP_SUMMARY"
+      - name: Compare Verify to independent pytest results
+        if: success() || failure()
+        run: |
+          python -B - <<'PY'
+          """Compare the original Verify verdict to independent pytest node results."""
+          import os
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path("tests").resolve()))
+          from conftest import GOOD_FIX, GOOD_TEST, TOY
+          from test_agent import make
+          from testagent.cli import toy_task
+
+          pages = """import pytest
+          from shop.paginate import paginate
+
+          @pytest.mark.parametrize("page", [1, 2])
+          def test_default_limit(page):
+              start = (page - 1) * 10
+              assert paginate(list(range(100)), page=page) == list(range(start, start + 10))
+          """
+          partial = "DEFAULT_LIMIT if page == 1 else 50"
+          rows = []
+
+          def check(label, code, failures, count, mode="base"):
+              with tempfile.TemporaryDirectory() as tmp:
+                  repo = shutil.copytree(TOY / "repo", Path(tmp) / "shop-example")
+                  if code:
+                      (repo / "tests/test_default_limit.py").write_text(code)
+                  if mode == "full":
+                      subprocess.run(["git", "apply", str(TOY / "fix.patch")], cwd=repo, check=True)
+                  if mode == "partial":
+                      target = repo / "shop/paginate.py"
+                      assert target.read_text().count("limit = 50") == 1
+                      target.write_text(target.read_text().replace("limit = 50", "limit = " + partial))
+                  xml = Path(tmp) / "checks.xml"
+                  run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "--tb=short",
+                                        "--junitxml", str(xml), "tests"], cwd=repo, timeout=90)
+                  cases = ET.parse(xml).findall(".//testcase")
+                  failed = sorted(case.get("name") for case in cases if case.find("failure") is not None)
+                  assert len(cases) == count and failed == failures, (label, failed)
+                  assert run.returncode == int(bool(failures))
+                  assert not any(c.find("error") is not None or c.find("skipped") is not None for c in cases)
+                  rows.append(f"| {label} | {count - len(failed)}/{count} | {', '.join(failed) or 'none'} |")
+
+          check("Bundled suite on original", "", [], 4)
+          check("Add bundled reproduction", GOOD_TEST, ["test_default_limit_is_ten"], 5)
+          check("Bundled fix", GOOD_TEST, [], 5, "full")
+          check("Both pages on original", pages, ["test_default_limit[1]", "test_default_limit[2]"], 6)
+          check("Synthetic page 1 only fix", pages, ["test_default_limit[2]"], 6, "partial")
+          check("Both pages on bundled fix", pages, [], 6, "full")
+
+          agent, llm = make([pages])
+          llm.script["candidate_fix"] = [GOOD_FIX.replace("limit = DEFAULT_LIMIT", "limit = " + partial)]
+          result = agent.run(toy_task())
+          verdict = result["final_fix_check"]
+          assert result["final_files"]["tests/test_default_limit.py"].strip() == pages.strip()
+          assert result["fix"]["status"] == "ok"
+          summary = ["## ToyShop regression audit", "", "Scripted model responses, real pytest runs.",
+                     "", "| Check | Passing | Failed test IDs |", "|---|---:|---|", *rows, "",
+                     f"Verify verdict on the partial fix = **{verdict}**. Page 2 still fails."]
+          if verdict == "confirmed":
+              summary += ["", "**False confirmation reproduced.** The audit ran successfully, but Verify missed the second page."]
+              print("::warning title=Verify false positive::Page 2 still failed after a page 1 only fix.")
+          print("\n".join(summary))
+          with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a") as out:
+              print("\n".join(summary), file=out)
+          PY
