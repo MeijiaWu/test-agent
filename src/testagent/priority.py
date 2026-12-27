@@ -11,6 +11,8 @@ from pathlib import Path
 import re
 from typing import Iterable
 
+from .impact import changed_symbols, impact_paths
+
 _IGNORE = {".git", ".venv", "venv", "__pycache__", "node_modules", "build", "dist",
            ".tox", ".nox", ".cache", "work", "runs", "third_party"}
 _FUNC = (ast.FunctionDef, ast.AsyncFunctionDef)
@@ -145,6 +147,7 @@ def prioritize(base: Path, head: Path, ids: Iterable[str], budget: int = 10,
 
     changed_lines, changed_terms = {}, set()
     old_phrases, new_phrases = set(), set()
+    symbols = set()
     paths = set(_paths(base)) | set(_paths(head))
     for rel in sorted(paths - groups.keys()):
         if Path(rel).name.startswith("test_") or rel.endswith(("_test.py", "conftest.py")):
@@ -154,6 +157,7 @@ def prioritize(base: Path, head: Path, ids: Iterable[str], budget: int = 10,
             continue
         old, old_tree = _tree(base, rel)
         new, new_tree = _tree(head, rel)
+        symbols.update(changed_symbols(rel, old_tree, new_tree))
         old_phrases.update(_runtime_phrases(old_tree))
         new_phrases.update(_runtime_phrases(new_tree))
         before, after = old.splitlines(), new.splitlines()
@@ -170,6 +174,7 @@ def prioritize(base: Path, head: Path, ids: Iterable[str], budget: int = 10,
     removed = old_phrases - new_phrases
     added = new_phrases - old_phrases
     candidates, freq = {}, Counter()
+    routes, fanout = {}, Counter()
     for file, tests in groups.items():
         if not file.endswith(".py"):
             continue
@@ -182,11 +187,15 @@ def prioritize(base: Path, head: Path, ids: Iterable[str], budget: int = 10,
                      and source.read_text(encoding="utf-8-sig") == new)
         original = {} if unchanged else dict(_functions(_tree(base, file)[1]))
         functions = dict(_functions(current))
+        routes[file] = impact_paths(current, functions, symbols)
         lines = new.splitlines()
         for name in sorted(set(tests.values())):
             node = functions.get(name)
             if node is None:
                 continue
+            route = routes[file].get(name, [])
+            if len(route) > 1:
+                fanout[file, route[-2]] += 1
             start = min([node.lineno] + [d.lineno for d in node.decorator_list])
             body = " ".join(lines[start-1:node.end_lineno])
             terms = _terms(body)
@@ -215,10 +224,16 @@ def prioritize(base: Path, head: Path, ids: Iterable[str], budget: int = 10,
             lexical /= math.sqrt(1 + size / 10)
             expectation = max(4 * bool(gained), 3 * edited * bool(preserved))
             expectation /= math.sqrt(max(1, assertions))
-            score = (24 * bool(lost) + 9 * edited + 1.5 * file_changed + expectation
+            route = routes[file].get(name, [])
+            # A shared helper can break a whole family of unchanged tests.
+            # Count independent test functions, not parameter variants.
+            callers = fanout[file, route[-2]] if len(route) > 1 else 0
+            impact = (8 + min(8, 2 * math.log2(1 + callers))) if route else 0
+            score = (impact + 24 * bool(lost) + 9 * edited + 1.5 * file_changed + expectation
                      + min(4, lexical) + min(5, math.log2(1 + hits)))
             if score:
-                ranked.append((score, key, name, file, {"removed_phrases": len(lost),
+                ranked.append((score, key, name, file, {"call_path": route, "helper_fanout": callers,
+                               "removed_phrases": len(lost),
                                "new_phrases": len(gained), "preserved_phrases": len(preserved),
                                "expectation_literals": assertions, "test_lines": size,
                                "edited": edited, "changed_file": file_changed,
