@@ -41,9 +41,19 @@ def parse_pytest(log: str) -> dict[str, str]:
         line = re.sub(r"\x1b\[[0-9;]*m", "", line)
         for st in STATUSES:
             if line.startswith(st + " "):
-                name = line[len(st) + 1:].split(" - ")[0].strip()
-                if name:
-                    out[name] = st
+                value = line[len(st) + 1:].strip()
+                # A parameter ID can contain both " - " and "::".
+                depth = 0
+                for i, char in enumerate(value):
+                    if char == "[":
+                        depth += 1
+                    elif char == "]":
+                        depth = max(depth - 1, 0)
+                    elif not depth and value.startswith(" - ", i):
+                        value = value[:i]
+                        break
+                if value:
+                    out[value] = st if value not in out else "DUPLICATE"
     return out
 
 
@@ -87,7 +97,8 @@ class Sandbox:
         if bad:
             for _ in range(self.reruns):
                 again = self._run_once(files, overlay)
-                if again.statuses != first.statuses or again.timed_out != first.timed_out:
+                if (again.statuses != first.statuses or again.timed_out != first.timed_out
+                        or again.exit_code != first.exit_code):
                     first.consistent = False
                     break
         return first

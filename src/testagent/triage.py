@@ -28,6 +28,8 @@ def pre_triage(r: ExecResult) -> Triage | None:
         return Triage(verdict="test_error", rationale="the test run timed out")
     if not r.consistent:
         return Triage(verdict="test_error", rationale="outcome changed between runs (flaky)")
+    if "DUPLICATE" in r.statuses.values():
+        return Triage(verdict="test_error", rationale="ambiguous duplicate test ID")
     failing = {k: v for k, v in r.statuses.items() if v in ("FAILED", "ERROR")}
     if r.statuses and not failing:
         return Triage(verdict="not_reproduced", rationale="all tests passed on the current code")

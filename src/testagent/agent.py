@@ -41,6 +41,7 @@ from .schemas import (BugReport, CaseReview, Edit, ExecResult, FailureTriage, Is
                       TestData, TestFile, TestPlan, Triage)
 from .tracing import Tracer
 from .triage import fixture_error, pre_triage
+from .verification import compare_runs, failure_ids, usable
 
 
 class State(TypedDict, total=False):
@@ -359,8 +360,9 @@ class TestAgent:
         r2 = self.sandbox.run_tests(pruned)
         self.tracer.emit("exec", command=r2.command, exit_code=r2.exit_code, statuses=r2.statuses,
                          consistent=r2.consistent, seconds=0, purpose="verify pruned file")
-        ok = r2.consistent and r2.statuses and all(st in ("FAILED", "ERROR") for st in r2.statuses.values()) \
-            and {func_name(k) for k in r2.statuses} == keep
+        expected = {k: v for k, v in r.statuses.items() if func_name(k) in keep}
+        ok = (usable(r) and usable(r2) and r2.statuses == expected
+              and failure_ids(r2) == set(repro))
         if ok:
             return v, per, pruned, r2
         v.rationale += " (pruned file did not fail as before; kept the unpruned file)"
@@ -450,25 +452,22 @@ class TestAgent:
         """Run the reproducing tests again with a candidate fix applied (see fixcheck.py)."""
         files = s["files"]
         path, code = next(iter(files.items()))
-        failing = {func_name(k) for k, v in s["exec"]["statuses"].items() if v in ("FAILED", "ERROR")}
-        keep = set(s["triage"].get("keep") or []) or failing
+        original = ExecResult(**s["exec"])
+        keep = set(s["triage"].get("keep") or []) or {func_name(k) for k in failure_ids(original)}
         fix, overlay, r = self._candidate_fix(s, files)
         attempts = [dict(a) for a in s.get("attempts", [])]
         out: dict[str, Any] = {"fix": fix, "attempts": attempts}
         check, why = "unverified", f"no usable candidate fix ({fix.get('status')}: {fix.get('error', '')[:300]})"
         if overlay is not None:
-            passed = {func_name(k) for k, v in r.statuses.items() if v == "PASSED"}
-            good = keep & passed
-            if good == keep:
-                check, why = "confirmed", "every reproducing test passes with the candidate fix"
-            elif good:
+            check, why, good = compare_runs(original, r, keep)
+            if check == "prune":
+                check = "unverified"
                 pruned = {path: prune(code, good)}
                 before = self.sandbox.run_tests(pruned)
                 after = self.sandbox.run_tests(pruned, overlay=overlay)
-                ok = (before.consistent and before.statuses
-                      and all(v in ("FAILED", "ERROR") for v in before.statuses.values())
-                      and {func_name(k) for k in before.statuses} == good
-                      and after.statuses and all(v == "PASSED" for v in after.statuses.values()))
+                expected = {k: v for k, v in original.statuses.items() if func_name(k) in good}
+                ok = (before.statuses == expected
+                      and compare_runs(before, after, good)[0] == "confirmed")
                 if ok:
                     check, why = "confirmed", (f"kept {sorted(good)}; cut {sorted(keep - good)}, "
                                                "which still failed with the candidate fix")
@@ -477,9 +476,7 @@ class TestAgent:
                     attempts[-1].update(files=pruned, statuses=before.statuses)
                 else:
                     why = "the pruned file did not behave as expected with and without the fix"
-            else:
-                check = "refuted"
-                why = "every reproducing test still fails with the candidate fix"
+            elif check == "refuted":
                 out["feedback"] = (
                     "[not fail-to-pass] A candidate fix written from the issue alone (it never saw your test) "
                     "makes the code behave as the issue asks, yet your test still fails with it:\n"

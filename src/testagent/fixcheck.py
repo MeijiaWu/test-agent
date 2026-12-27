@@ -7,7 +7,8 @@ alone, *without seeing the tests* (so the fix cannot be tailored to them), and
 the tests are run again with that fix applied:
 
 * every kept test passes      -> confirmed
-* some pass                   -> the others are cut, and the pruned file is re-checked
+* mixed results within one function -> unverified
+* distinct functions recover    -> prune and verify the exact remaining IDs again
 * none pass                   -> refuted: the test likely asserts something the issue does
                                  not ask for, or a different code path; it is redesigned
 * the fix cannot be applied or breaks the code -> unverified (says nothing about the test)

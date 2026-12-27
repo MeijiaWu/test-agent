@@ -17,7 +17,7 @@ import re
 def func_name(test_id: str) -> str:
     """Test function name from a runner id:
     ``path::Class::test_x[p]`` (pytest), ``test_x (mod.Class)`` (unittest/Django)."""
-    tail = test_id.split("::")[-1].split("[")[0]
+    tail = test_id.partition("[")[0].split("::")[-1]
     m = re.match(r"\s*(\w+)", tail)
     return m.group(1) if m else tail.strip()
 
@@ -26,6 +26,8 @@ def match_id(given: str, ids: list[str]) -> str | None:
     """The status key a model-reported test id refers to (exact, else by function name)."""
     if given in ids:
         return given
+    if any(token in given for token in ("::", "[", "(")):
+        return None
     name = func_name(given)
     hits = [i for i in ids if func_name(i) == name]
     return hits[0] if len(hits) == 1 else None

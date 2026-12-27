@@ -21,7 +21,7 @@ comparable to published methods, and nothing about success is self-reported.
 | Automated test | `write` | LLM writes the file; code rejects bad paths, syntax errors and overwriting existing files before anything runs |
 | Execution | `execute` | code: Docker sandbox, network off, time limit; failing runs repeated to catch flakiness |
 | Result triage | `triage` | code decides the obvious (all passed, collection/import errors, timeouts, flaky); the LLM judges each real failure separately; tests that do not reproduce the issue are cut from the file, which is re-run to confirm |
-| Fix check | `verify` | LLM writes a candidate fix (search/replace edit blocks over the real source files) from the issue and code **without seeing the tests**; the tests are re-run with it applied: all pass → confirmed, some → the rest are cut, none → refuted and redesigned, fix unusable → unverified |
+| Fix check | `verify` | LLM writes a candidate fix (search/replace edit blocks over the real source files) from the issue and code **without seeing the tests**; the tests are re-run with it applied: full ID match and a clean pass → confirmed, mixed parameters or invalid evidence → unverified, distinct recovered functions → prune and recheck, persistent failure → refuted |
 | Defect report | `report` | LLM bug report: reproduction, expected vs actual, requirement, suspected code locations |
 
 ```

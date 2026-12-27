@@ -22,6 +22,7 @@ from .rag import RepoIndex
 from .sandbox import DockerSandbox, LocalSandbox
 from .swt import PUBLIC_FIELDS, swt_dir
 from .tracing import Tracer
+from .verification import compare_runs
 
 METHODS = {
     "agent": [],
@@ -86,6 +87,6 @@ def evaluate_local(task: dict, files: dict, cfg: Config | None = None) -> dict:
         return {"resolved": False, "reason": "no tests"}
     before = LocalSandbox(task["local_repo"]).run_tests(files)
     after = LocalSandbox(task["local_repo"], pre_patch=Path(task["fix_patch"]).read_text()).run_tests(files)
-    fail_before = any(v in ("FAILED", "ERROR") for v in before.statuses.values())
-    pass_after = bool(after.statuses) and all(v in ("PASSED", "SKIPPED") for v in after.statuses.values())
-    return {"resolved": fail_before and pass_after, "before": before.statuses, "after": after.statuses}
+    decision, reason, _ = compare_runs(before, after)
+    return {"resolved": decision == "confirmed", "reason": reason,
+            "before": before.statuses, "after": after.statuses}
