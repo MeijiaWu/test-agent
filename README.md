@@ -1,5 +1,7 @@
 # testagent — an LLM agent for the testing lifecycle
 
+[中文改动记录与复现实验](docs/priority-v2.md) · [v2 replay data](bench/priority_v2.json) · [Scoring script](bench/score_priority_v2.py)
+
 Given a bug report and a repository, the agent reviews the report, retrieves
 the relevant code, designs and reviews test cases, chooses test data, writes
 an executable test, runs it in a sandbox, triages the outcome (broken test /
