@@ -34,11 +34,20 @@ TAIL_CHARS = 12_000
 STATUSES = ("PASSED", "FAILED", "ERROR", "SKIPPED", "XFAIL", "XPASS")
 
 
+_SUMMARY = re.compile(r"^=+[ \t]+short test summary info[ \t]+=+[ \t]*\r?$", re.M)
+_COLOR = re.compile(r"\x1b\[[0-9;]*m")
+
+
 def parse_pytest(log: str) -> dict[str, str]:
     """``pytest -rA`` short summary lines: ``PASSED path::test`` / ``FAILED path::test - msg``."""
+    # pytester can print complete inner summaries in the failure report.
+    # One sandbox call represents one invocation. Only its last summary counts.
+    log = _COLOR.sub("", log)
+    start = 0
+    for header in _SUMMARY.finditer(log):
+        start = header.end()
     out = {}
-    for line in log.splitlines():
-        line = re.sub(r"\x1b\[[0-9;]*m", "", line)
+    for line in log[start:].splitlines():
         for st in STATUSES:
             if line.startswith(st + " "):
                 value = line[len(st) + 1:].strip()
@@ -64,7 +73,7 @@ def parse_any(log: str) -> dict[str, str]:
     """Fallback when the harness parser finds nothing: ``-rA`` summary lines, else
     ``pytest -v`` lines (``path::test STATUS``), as printed by old pytest versions."""
     out = parse_pytest(log)
-    if out:
+    if out or _SUMMARY.search(_COLOR.sub("", log)):
         return out
     for line in log.splitlines():
         m = VERBOSE_LINE.match(re.sub(r"\x1b\[[0-9;]*m", "", line))
