@@ -4,6 +4,11 @@
     python bench/run.py --method agent   --split dev --limit 20
     python bench/run.py --method oneshot --split test
     python bench/run.py --method agent_norag --split test --set llm.model=qwen3-coder
+    python bench/run.py --method agent --split test --serve qwen38-27b-q8
+
+``--serve NAME`` starts llama-server for a profile of configs/models.yaml, waits until
+it is ready, runs against it and stops it at the end. The command, the model file and
+its fingerprint are saved in config.json, so a run says which model answered it.
 
 Outputs (runs/<run>/): predictions.jsonl (instance_id, model_name_or_path,
 model_patch, full_output), trajectories/<id>.json (full agent state, usage),
@@ -29,6 +34,7 @@ from testagent.config import load
 from testagent.llm import llm_health
 from testagent import swt
 from testagent.runner import METHODS, run_task
+from testagent.serve import attach
 from testagent.tracing import Tracer
 
 
@@ -44,6 +50,9 @@ def main():
     ap.add_argument("--config", default=None)
     ap.add_argument("--set", action="append", default=[], metavar="section.key=value")
     ap.add_argument("--workdir", default=str(ROOT / "work"))
+    ap.add_argument("--serve", default=None, metavar="PROFILE",
+                    help="start llama-server for this profile of --models and stop it at the end")
+    ap.add_argument("--models", default=str(ROOT / "configs" / "models.yaml"))
     a = ap.parse_args()
 
     cfg = load(a.config, a.set)
@@ -51,8 +60,14 @@ def main():
     out = ROOT / "runs" / run
     (out / "trajectories").mkdir(parents=True, exist_ok=True)
     (out / "traces").mkdir(parents=True, exist_ok=True)
+    served = None
+    if a.serve:
+        try:
+            served = attach(cfg.llm, a.serve, a.models, out / "llama-server.log")
+        except (ValueError, RuntimeError) as e:
+            sys.exit(f"ERROR: {e}")
     (out / "config.json").write_text(json.dumps({"method": a.method, "split": a.split, "set": a.set,
-                                                 "config": asdict(cfg)}, indent=1, default=str))
+                                                 "served": served, "config": asdict(cfg)}, indent=1, default=str))
     preds_path = out / "predictions.jsonl"
     # resume: keep finished instances, drop the ones that ended in an infrastructure error
     rows, retry = [], []

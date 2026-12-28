@@ -161,17 +161,34 @@ python bench/report.py agent_knownfix_test60 agent_test60_final --ref agent_test
 
 这组实验还没有运行。它的结果属于"修复已知"的设定，不能当作 SWT-Bench 成绩，后者要求看不到修复。
 
+### 自动启动模型
+
+运行记录以前只保存请求里的模型名，查不到实际加载的是哪个文件。现在可以把模型写成档案，由脚本启动和停止。
+
+```bash
+cp configs/models.example.yaml configs/models.yaml      # 填上自己的路径，这个文件不进 git
+python bench/match_model.py --reference agent_test60_final --profiles qwen38-27b-q8 qwen38-27b-ab-q4
+python bench/run.py --method agent_knownfix --split test --limit 60 --run agent_knownfix_test60 --serve qwen38-27b-q8
+```
+
+- **`--serve`** 启动对应档案的 llama-server，等它就绪后运行，结束时停掉。启动命令、模型文件的路径、大小和指纹都写进 `runs/<名字>/config.json`，服务日志在同目录的 `llama-server.log`。
+- **`match_model.py`** 依次启动每个档案，关掉缓存问流程的第一步问题，和旧运行保存的回答比对，找出哪个档案复现了旧运行。这一步不需要 Docker。
+- **模型名默认用档案名。** 缓存按模型名分开，所以两个模型不会共用缓存。只有确认是同一个模型、要复用旧运行的缓存时，才把 `alias` 设成旧运行用的名字。
+- **只停自己启动的进程。** 要先停掉已有的服务来腾出显存，在档案里写 `before` 和 `after`，`after` 在失败时也会执行。
+- **环境变量不参与配置。** `LLAMA_ARG_*` 和 `LLAMA_API_KEY` 不会传给启动的服务，记录下来的命令就是全部配置。
+
 ## 已验证与未验证
 
 **已验证**
 
-- `python -m pytest -q` 共 129 项通过，其中 28 项为门禁测试，1 项覆盖 `agent_knownfix`。门禁测试在 ToyShop 上用真实 pytest 执行，覆盖四种结论、参数化部分恢复、改坏未改动的测试、无法收集、弱证据、子测试、退出码不一致、不涉及可执行代码的改动、测试侧文件随测试带到旧代码、`src/` 布局。
+- `python -m pytest -q` 共 135 项通过，其中 28 项为门禁测试，1 项覆盖 `agent_knownfix`，6 项覆盖模型启动器。门禁测试在 ToyShop 上用真实 pytest 执行，覆盖四种结论、参数化部分恢复、改坏未改动的测试、无法收集、弱证据、子测试、退出码不一致、不涉及可执行代码的改动、测试侧文件随测试带到旧代码、`src/` 布局。
 - 生成环节用脚本化模型验证了三件事：不再请求候选修复，真实修复能否决错误预期并触发重新设计，过不了门禁的生成结果不会给出。
 - 门禁在两个真实项目的 60 个已合并提交上跑通，结果见上一节。
 
 **未验证**
 
 - 没有用真实模型测过补测成功率，`agent_knownfix` 的 60 题实验也还没有运行。它在 Docker 里的路径没有测试覆盖，单元测试只覆盖了本地任务。
+- 模型启动器只在一个模拟 llama-server 接口的替身程序上测试过，没有在真实的 llama-server 和 GPU 上运行过。
 - 工作流文件只做过语法检查，没有在 GitHub 上实际运行。
 - 只支持 pytest 和本地执行。Django 自带的测试运行器和 SWT-Bench 的 Docker 镜像还没有接入。
 - 测试侧文件按路径识别（目录名为 `tests`、`test`、`testing`，或文件名以 `test_` 开头）。`django/test/` 这类放在同名目录里的框架源码会被误当成测试侧。

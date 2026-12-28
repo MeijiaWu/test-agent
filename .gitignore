@@ -7,3 +7,4 @@ runs/
 data/
 third_party/
 .venv/
+configs/models.yaml

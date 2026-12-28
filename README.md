@@ -49,6 +49,7 @@ src/testagent/
   runner.py     one task end to end; withholds gold fields from the agent
   fixcheck.py   candidate fix: search/replace edits, overlay run, confirmed / refuted / unverified
   gate.py       regression-test gate for a bug-fix change: run its tests before and after, no model
+  serve.py      start llama-server for a model profile, record which model file answered, stop it
   tracing.py    JSONL event log: nodes, LLM calls (tokens, latency, retries), test runs
   service.py    FastAPI: start runs, fetch results, stream events (SSE)
   cli.py        `testagent demo`, `testagent serve`, `testagent prioritize`, `testagent gate`
