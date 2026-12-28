@@ -1,6 +1,6 @@
 # testagent — an LLM agent for the testing lifecycle
 
-[中文改动记录与复现实验](docs/priority-v2.md) · [v2 replay data](bench/priority_v2.json) · [Scoring script](bench/score_priority_v2.py)
+[v3 选测 Agent 与实验记录](docs/priority-v3.md) · [v2 改动与复现](docs/priority-v2.md) · [v2 replay data](bench/priority_v2.json) · [Scoring script](bench/score_priority_v2.py)
 
 Given a bug report and a repository, the agent reviews the report, retrieves
 the relevant code, designs and reviews test cases, chooses test data, writes
@@ -176,7 +176,7 @@ eval` measure.
 ## Prioritize the first pytest batch for a pull request
 
 Use two checkouts of a Python project and a list of current pytest node IDs.
-The ranker does not import either project, run any tests, or contact a model.
+By default the ranker works offline. Neither mode imports the target project or runs its tests.
 It combines changes in string literals, test function edits, identifiers and
 optional line coverage from the base revision. Scores order the first batch.
 They are not probabilities. Always keep your full CI job.
@@ -190,6 +190,17 @@ BASE=/path/to/base
 HEAD_DIR=/path/to/proposed
 (cd "$HEAD_DIR" && python -m pytest --collect-only -q) > nodes.txt &&
 testagent prioritize --base "$BASE" --head "$HEAD_DIR" --tests nodes.txt --budget 10 > first.json
+```
+
+Add `--agent` to let the configured model review ten candidates and request one
+additional search across collected Python tests. This sends diff and test
+excerpts to the configured endpoint. Check `review.status` for a fallback.
+Use the returned order even when static scores differ. See the
+[Chinese guide](docs/priority-v3.md) and [paired results](bench/priority_v3.json).
+
+```bash
+testagent prioritize --agent --base "$BASE" --head "$HEAD_DIR" --tests nodes.txt --budget 2
+python3 bench/score_priority_v3.py
 ```
 
 The tests file may also be a JSON array of exact pytest IDs or an object keyed

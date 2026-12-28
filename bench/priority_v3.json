@@ -1,0 +1,609 @@
+[
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15474,
+    "cohort": "new",
+    "base": "71e8b57bcd1c1f352d888f1eb4f8575b29804ad4",
+    "merge": "fc78f06a47efc69ef39c6f384680293574ccaf92",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46064547859/job/140726760363",
+    "test_count": 4840,
+    "node_ids_sha256": "34e0a696612fb285ed74b486c84ff4638d4581d4f6d9719ee719c63684f536c7",
+    "ci_failures": [
+      "testing/test_pytester.py::test_popen_explicit_env",
+      "testing/test_pytester.py::test_popen_env_none_uses_default",
+      "testing/test_pytester.py::test_pytester_outcomes_with_multiple_errors"
+    ],
+    "predictions": {
+      "v2": [
+        "testing/test_pytester.py::test_popen_env_none_uses_default",
+        "testing/test_pytester.py::test_popen_explicit_env",
+        "testing/test_pytester.py::test_popen_stdin_bytes",
+        "testing/test_pytester.py::test_popen_stdin_pipe",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_pytest_addopts_before_pytester",
+        "testing/test_pytester.py::test_spawn_uses_tmphome",
+        "testing/test_pytester.py::test_pytester_subprocess_with_non_string_plugins",
+        "testing/test_pytester.py::test_pytester_run_no_timeout",
+        "testing/test_pytester.py::test_pytester_subprocess"
+      ],
+      "v3": [
+        "testing/test_pytester.py::test_popen_env_none_uses_default",
+        "testing/test_pytester.py::test_popen_explicit_env",
+        "testing/test_pytester.py::test_popen_stdin_bytes",
+        "testing/test_pytester.py::test_popen_stdin_pipe",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_pytest_addopts_before_pytester",
+        "testing/test_pytester.py::test_spawn_uses_tmphome",
+        "testing/test_pytester.py::test_pytester_subprocess_with_non_string_plugins",
+        "testing/test_pytester.py::test_pytester_run_no_timeout",
+        "testing/test_pytester.py::test_pytester_subprocess"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_popen_explicit_env",
+        "testing/test_pytester.py::test_popen_env_none_uses_default",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_popen_stdin_pipe",
+        "testing/test_pytester.py::test_popen_stdin_bytes",
+        "testing/test_pytester.py::test_run_stdin",
+        "testing/test_pytester.py::test_pytester_subprocess_with_string_plugins",
+        "testing/test_pytester.py::test_pytester_subprocess_via_runpytest_arg",
+        "testing/test_pytester.py::test_pytester_subprocess",
+        "testing/test_pytester.py::test_run_utf8_output"
+      ]
+    },
+    "local_failures": {
+      "v2": [
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_popen_env_none_uses_default",
+        "testing/test_pytester.py::test_popen_explicit_env"
+      ],
+      "v3": [
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_popen_env_none_uses_default",
+        "testing/test_pytester.py::test_popen_explicit_env"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_popen_env_none_uses_default",
+        "testing/test_pytester.py::test_popen_explicit_env"
+      ]
+    },
+    "review_status": "keep",
+    "codex_review_replies": [
+      {
+        "action": "keep",
+        "risk": "Both leading tests call communicate() with default stdin. It can flush a closed pipe and raise ValueError before either environment assertion runs."
+      }
+    ]
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15059,
+    "cohort": "new",
+    "base": "6ee1cb9c1dd5892ddf34f5e152128cf30015331e",
+    "merge": "16bd248faec7b16e139b4f1f1a94ac42f10abbf1",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/45849948162/job/140013860049",
+    "test_count": 4854,
+    "node_ids_sha256": "188b267caeb6304baa72aa9d542835ee97b78e9f5f25b7c31b98faa7d4bfaf63",
+    "ci_failures": [
+      "testing/acceptance_test.py::TestGeneralUsage::test_issue93_initialnode_importing_capturing"
+    ],
+    "predictions": {
+      "v2": [
+        "testing/test_capture.py::test_capture_decodes_surrogate_bytes[iso2022_jp-surrogatepass-\\x1b$BK L\\\\x1b(BX-\\ufffd\\u76eeX-fd-capfd]",
+        "testing/test_capture.py::test_capture_wrappers_use_configured_codec",
+        "testing/test_capture.py::TestFDCapture::test_writeorg_preserves_stream_encoder",
+        "testing/test_capture.py::test_capture_uses_replaced_stream_codec[fd-capfd]",
+        "testing/test_capture.py::test_capture_uses_replaced_stream_errors[fd]",
+        "testing/test_capture.py::test_capture_binary_uses_replaced_stream_codec[fd-capfdbinary]",
+        "testing/test_capture.py::test_capture_flushes_undecodable_bytes[fd-capfd]",
+        "testing/test_capture.py::test_error_attribute_issue555",
+        "testing/test_capture.py::TestStdCapture::test_capturing_readouterr_unicode",
+        "testing/test_capture.py::test_capture_decodes_surrogate_bytes[iso2022_jp-surrogatepass-\\x1b$BK L\\\\x1b(BX-\\ufffd\\u76eeX-sys-capsys]"
+      ],
+      "v3": [
+        "testing/test_capture.py::test_capture_decodes_surrogate_bytes[iso2022_jp-surrogatepass-\\x1b$BK L\\\\x1b(BX-\\ufffd\\u76eeX-fd-capfd]",
+        "testing/test_capture.py::test_capture_wrappers_use_configured_codec",
+        "testing/test_capture.py::TestFDCapture::test_writeorg_preserves_stream_encoder",
+        "testing/test_capture.py::test_capture_uses_replaced_stream_codec[fd-capfd]",
+        "testing/test_capture.py::test_capture_uses_replaced_stream_errors[fd]",
+        "testing/test_capture.py::test_capture_binary_uses_replaced_stream_codec[fd-capfdbinary]",
+        "testing/test_capture.py::test_capture_flushes_undecodable_bytes[fd-capfd]",
+        "testing/test_capture.py::test_error_attribute_issue555",
+        "testing/test_capture.py::TestStdCapture::test_capturing_readouterr_unicode",
+        "testing/test_capture.py::test_capture_decodes_surrogate_bytes[iso2022_jp-surrogatepass-\\x1b$BK L\\\\x1b(BX-\\ufffd\\u76eeX-sys-capsys]"
+      ],
+      "codex": [
+        "testing/test_capture.py::test_capture_uses_replaced_stream_codec[fd-capfd]",
+        "testing/test_capture.py::test_capture_uses_replaced_stream_codec[sys-capsys]",
+        "testing/test_capture.py::test_capture_wrappers_use_configured_codec",
+        "testing/test_capture.py::test_capture_uses_replaced_stream_codec[tee-sys-capteesys]",
+        "testing/test_capture.py::test_capture_binary_uses_replaced_stream_codec[fd-capfdbinary]",
+        "testing/test_capture.py::test_capture_binary_uses_replaced_stream_codec[sys-capsysbinary]",
+        "testing/test_capture.py::test_capture_decodes_surrogate_bytes[utf-8-sig-surrogatepass-\\xef\\xbb\\xbf\\xff\\xef\\xbb\\xbf\\xed\\xa0\\x80-\\ufffd\\ufeff\\ud800-fd-capfd]",
+        "testing/test_capture.py::test_capture_decodes_surrogate_bytes[utf-8-sig-surrogatepass-\\xef\\xbb\\xbf\\xff\\xef\\xbb\\xbf\\xed\\xa0\\x80-\\ufffd\\ufeff\\ud800-sys-capsys]",
+        "testing/test_capture.py::test_capture_decodes_surrogate_bytes[iso2022_jp-surrogatepass-\\x1b$BK L\\\\x1b(BX-\\ufffd\\u76eeX-fd-capfd]",
+        "testing/test_capture.py::test_capture_decodes_surrogate_bytes[iso2022_jp-surrogatepass-\\x1b$BK L\\\\x1b(BX-\\ufffd\\u76eeX-sys-capsys]"
+      ]
+    },
+    "local_failures": {
+      "v2": [],
+      "v3": [],
+      "codex": []
+    },
+    "review_status": "fallback",
+    "codex_review_replies": [
+      {
+        "action": "search",
+        "queries": [
+          "\\ufffd",
+          "�",
+          "undecodable"
+        ],
+        "risk": "With surrogateescape inherited from stdout, malformed UTF-8 can now produce low surrogates. Existing assertions that expect replacement characters could fail under both capture backends."
+      }
+    ]
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15407,
+    "cohort": "new",
+    "base": "50234b4e670064c42a4c29cb6258115a2079ba4c",
+    "merge": "c484767c1180c3394b5f86c74a72a9a672544dc7",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/43936006727/job/133540852701",
+    "test_count": 4802,
+    "node_ids_sha256": "d1398394a87815aa9fc540d6b5cd8567cbad78cba1d70fe71ad6425b66d8d136",
+    "ci_failures": [
+      "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+      "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+      "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]"
+    ],
+    "predictions": {
+      "v2": [
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]",
+        "testing/test_terminal.py::TestTerminal::test_progress_information_message_no_current_report",
+        "testing/test_terminal.py::test_raw_skip_reason_xfail",
+        "testing/test_terminal.py::test_raw_skip_reason_skipped",
+        "testing/test_terminal.py::TestProgressOutputStyle::test_zero_tests_collected",
+        "testing/test_terminal.py::TestTerminal::test_writeline",
+        "testing/test_terminal.py::test_line_with_reprcrash",
+        "testing/test_terminal.py::TestProgressWithTeardown::test_teardown_many_verbose"
+      ],
+      "v3": [
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]",
+        "testing/test_terminal.py::TestTerminal::test_progress_information_message_no_current_report",
+        "testing/test_terminal.py::test_raw_skip_reason_xfail",
+        "testing/test_terminal.py::test_raw_skip_reason_skipped",
+        "testing/test_terminal.py::TestProgressOutputStyle::test_zero_tests_collected",
+        "testing/test_terminal.py::TestTerminal::test_writeline",
+        "testing/test_terminal.py::test_line_with_reprcrash",
+        "testing/test_terminal.py::TestProgressWithTeardown::test_teardown_many_verbose"
+      ],
+      "codex": [
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+        "testing/test_terminal.py::TestFixtureReporting::test_setup_teardown_output_and_test_failure",
+        "testing/test_terminal.py::test_pass_output_reporting",
+        "testing/test_terminal.py::test_xpass_output",
+        "testing/test_terminal.py::TestGenericReporting::test_show_capture_with_teardown_logs",
+        "testing/test_terminal.py::TestFixtureReporting::test_teardown_fixture_error_and_test_failure",
+        "testing/test_capture.py::TestPerTestCapturing::test_teardown_capturing_final",
+        "testing/test_terminal.py::TestProgressWithTeardown::test_teardown_with_test_also_failing"
+      ]
+    },
+    "local_failures": {
+      "v2": [
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]"
+      ],
+      "v3": [
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]"
+      ],
+      "codex": [
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+        "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]"
+      ]
+    },
+    "review_status": "keep",
+    "codex_review_replies": [
+      {
+        "action": "keep",
+        "risk": "The first two cases exercise the shared pass and XPASS summary loop with teardown-only output. Either can detect missing or duplicate sections and excess report scans."
+      }
+    ]
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15326,
+    "cohort": "new",
+    "base": "1211245aa72f1efe07bcfce63a7c543156cee976",
+    "merge": "a6cdbe3193d08f53a1fef86bf20a0031a9761264",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/41496369554/job/125453437054",
+    "test_count": 4786,
+    "node_ids_sha256": "3853604e5e02ed59726c25ee605b178ee7d8a0b0fbfe9aed8503be0f7a54cd98",
+    "ci_failures": [
+      "testing/python/approx.py::TestApprox::test_error_messages_numpy_dtypes",
+      "testing/python/approx.py::TestApprox::test_error_messages_invalid_args",
+      "testing/python/approx.py::TestApprox::test_error_messages_with_different_verbosity",
+      "testing/test_faulthandler.py::test_get_stderr_fileno_invalid_fd",
+      "testing/test_pastebin.py::TestPasteCapture::test_failed"
+    ],
+    "predictions": {
+      "v2": [
+        "testing/test_assertion.py::TestAssert_reprcompare::test_sequence_different_item_in_the_middle",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_sequence_different_items",
+        "testing/test_assertion.py::TestMaterializeWithTruncation::test_formatting_work_is_bounded_for_a_10_line_display[dict]",
+        "testing/test_collection.py::TestNodeKeywords::test_no_under",
+        "testing/test_mark.py::TestFunctional::test_mark_should_not_pass_to_siebling_class",
+        "testing/_py/test_local.py::TestPOSIXLocalPath::test_copy_stat_file",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_sequence_left_has_more_items",
+        "testing/_py/test_local.py::TestPOSIXLocalPath::test_atime",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_dict_wrap",
+        "testing/_py/test_local.py::TestPOSIXLocalPath::test_copy_stat_dir"
+      ],
+      "v3": [
+        "testing/test_faulthandler.py::test_get_stderr_fileno_invalid_fd",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_sequence_different_item_in_the_middle",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_sequence_different_items",
+        "testing/test_assertion.py::TestMaterializeWithTruncation::test_formatting_work_is_bounded_for_a_10_line_display[dict]",
+        "testing/test_collection.py::TestNodeKeywords::test_no_under",
+        "testing/test_mark.py::TestFunctional::test_mark_should_not_pass_to_siebling_class",
+        "testing/_py/test_local.py::TestPOSIXLocalPath::test_copy_stat_file",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_sequence_left_has_more_items",
+        "testing/_py/test_local.py::TestPOSIXLocalPath::test_atime",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_dict_wrap"
+      ],
+      "codex": [
+        "testing/test_faulthandler.py::test_get_stderr_fileno_invalid_fd",
+        "testing/test_pastebin.py::TestPasteCapture::test_failed",
+        "testing/python/approx.py::TestApprox::test_error_messages_numpy_dtypes",
+        "testing/python/approx.py::TestApprox::test_error_messages_invalid_args",
+        "testing/python/approx.py::TestApprox::test_error_messages_with_different_verbosity",
+        "testing/acceptance_test.py::TestInvocationVariants::test_cmdline_python_legacy_namespace_package_single_test",
+        "testing/test_pytester.py::test_run_stdin",
+        "testing/acceptance_test.py::test_fixture_values_leak",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_dict_wrap_long_values",
+        "testing/test_assertion.py::TestAssert_reprcompare::test_sequence_different_item_in_the_middle"
+      ]
+    },
+    "local_failures": {
+      "v2": [],
+      "v3": [
+        "testing/test_faulthandler.py::test_get_stderr_fileno_invalid_fd"
+      ],
+      "codex": [
+        "testing/python/approx.py::TestApprox::test_error_messages_invalid_args",
+        "testing/python/approx.py::TestApprox::test_error_messages_numpy_dtypes",
+        "testing/python/approx.py::TestApprox::test_error_messages_with_different_verbosity",
+        "testing/test_faulthandler.py::test_get_stderr_fileno_invalid_fd",
+        "testing/test_pastebin.py::TestPasteCapture::test_failed"
+      ]
+    },
+    "review_status": "promote",
+    "codex_review_replies": [
+      {
+        "action": "search",
+        "queries": [
+          "--pastebin=failed",
+          "get_stderr_fileno",
+          "_repr_compare("
+        ],
+        "risk": "Renaming the pastebin summary hook breaks plugin discovery. Direct calls to the old faulthandler helper and NumPy comparison method may also fail."
+      },
+      {
+        "action": "promote",
+        "risk": "The invalid file descriptor test imports get_stderr_fileno directly. The rename to test_get_stderr_fileno leaves that import unresolved.",
+        "picks": [
+          {
+            "slot": 11,
+            "evidence": "    from _pytest.faulthandler import get_stderr_fileno"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15321,
+    "cohort": "new",
+    "base": "d0fc3bb4d35258884c6b8bf41b36cef4365d3adc",
+    "merge": "b9864085c68dc54f468bb036b261c53ad7ea8bb2",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/41369941927/job/125038127907",
+    "test_count": 4783,
+    "node_ids_sha256": "2edf7c2da4142764b2e819bb31d5e4bbe717c0933b087514dd9245480564f39a",
+    "ci_failures": [
+      "testing/test_debugging.py::TestPDB::test_pdb_unittest_postmortem"
+    ],
+    "predictions": {
+      "v2": [
+        "testing/test_cacheprovider.py::TestNewAPI::test_cache_dir_with_dotdot",
+        "testing/test_cacheprovider.py::test_cache_reportheader[env0]",
+        "testing/test_cacheprovider.py::TestNewAPI::test_config_cache_mkdir_escape",
+        "testing/test_cacheprovider.py::TestReadme::test_readme_passed",
+        "testing/test_cacheprovider.py::TestNewAPI::test_custom_cache_dir_with_env_var",
+        "testing/test_cacheprovider.py::test_cache_show_escaping_glob",
+        "testing/test_cacheprovider.py::TestLastFailed::test_lastfailed_failedfirst_order",
+        "testing/test_cacheprovider.py::TestLastFailed::test_lastfailed_collectfailure",
+        "testing/test_cacheprovider.py::TestLastFailed::test_failedfirst_order",
+        "testing/test_cacheprovider.py::test_make_cachedir_cleans_up_on_base_exception"
+      ],
+      "v3": [
+        "testing/test_cacheprovider.py::TestNewAPI::test_cache_dir_with_dotdot",
+        "testing/test_cacheprovider.py::TestNewAPI::test_config_cache_mkdir_escape",
+        "testing/test_cacheprovider.py::test_cache_reportheader[env0]",
+        "testing/test_cacheprovider.py::TestReadme::test_readme_passed",
+        "testing/test_cacheprovider.py::TestNewAPI::test_custom_cache_dir_with_env_var",
+        "testing/test_cacheprovider.py::test_cache_show_escaping_glob",
+        "testing/test_cacheprovider.py::TestLastFailed::test_lastfailed_failedfirst_order",
+        "testing/test_cacheprovider.py::TestLastFailed::test_lastfailed_collectfailure",
+        "testing/test_cacheprovider.py::TestLastFailed::test_failedfirst_order",
+        "testing/test_cacheprovider.py::test_make_cachedir_cleans_up_on_base_exception"
+      ],
+      "codex": [
+        "testing/test_cacheprovider.py::TestNewAPI::test_cache_dir_with_dotdot",
+        "testing/test_cacheprovider.py::TestNewAPI::test_cache_key_normalized",
+        "testing/test_cacheprovider.py::TestNewAPI::test_custom_cache_dir_with_env_var",
+        "testing/test_cacheprovider.py::TestNewAPI::test_cache_key_escape[plugin/../../escaped]",
+        "testing/test_cacheprovider.py::TestNewAPI::test_config_cache_mkdir_escape",
+        "testing/test_cacheprovider.py::TestNewAPI::test_cache_key_escape[../escaped]",
+        "testing/test_cacheprovider.py::TestNewAPI::test_custom_rel_cache_dir",
+        "testing/test_cacheprovider.py::TestNewAPI::test_custom_abs_cache_dir",
+        "testing/test_cacheprovider.py::TestNewAPI::test_cache_key_escape[/absolute/escaped]",
+        "testing/test_cacheprovider.py::TestNewAPI::test_cache_key_escape[//absolute/escaped]"
+      ]
+    },
+    "local_failures": {
+      "v2": [],
+      "v3": [],
+      "codex": []
+    },
+    "review_status": "promote",
+    "codex_review_replies": [
+      {
+        "action": "promote",
+        "risk": "The containment check must accept a normalized base containing '..' while still rejecting a key that escapes it. The two selected cases assert both outcomes directly.",
+        "picks": [
+          {
+            "slot": 1,
+            "evidence": "        assert config.cache.get(\"plugin/value\", None) == 42"
+          },
+          {
+            "slot": 3,
+            "evidence": "            config.cache.mkdir(\"..\")"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15521,
+    "cohort": "previous",
+    "base": "f0b067d1921ab1fcb96aa484aa9ce0574e1fe8c0",
+    "merge": "f5e1d950aedf5b73405325e326d8199e21952863",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46895505617/job/143511106452",
+    "test_count": 4914,
+    "node_ids_sha256": "9e5745877065f5d48264c80b310706cdb968ff115f14ab9a11b2eb8285f8e634",
+    "ci_failures": [
+      "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code"
+    ],
+    "predictions": {
+      "v2": [
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Cache]",
+        "testing/deprecated_test.py::test_runtime_final_forwards_init_subclass_kwargs",
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code",
+        "testing/deprecated_test.py::test_runtime_final_preserves_existing_init_subclass",
+        "testing/deprecated_test.py::test_all_exported_final_classes_have_runtime_check",
+        "testing/deprecated_test.py::test_subclassing_non_final_class_is_not_deprecated",
+        "testing/deprecated_test.py::test_runtime_final_preserves_inherited_init_subclass",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[CallInfo]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[CollectReport]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Config]"
+      ],
+      "v3": [
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Cache]",
+        "testing/deprecated_test.py::test_runtime_final_forwards_init_subclass_kwargs",
+        "testing/deprecated_test.py::test_runtime_final_preserves_existing_init_subclass",
+        "testing/deprecated_test.py::test_all_exported_final_classes_have_runtime_check",
+        "testing/deprecated_test.py::test_subclassing_non_final_class_is_not_deprecated",
+        "testing/deprecated_test.py::test_runtime_final_preserves_inherited_init_subclass",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[CallInfo]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[CollectReport]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Config]"
+      ],
+      "codex": [
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code",
+        "testing/deprecated_test.py::test_all_exported_final_classes_have_runtime_check",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Session]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[Dir]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[RaisesGroup]",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[RaisesExc]",
+        "testing/deprecated_test.py::test_runtime_final_preserves_existing_init_subclass",
+        "testing/deprecated_test.py::test_runtime_final_forwards_init_subclass_kwargs",
+        "testing/deprecated_test.py::test_runtime_final_preserves_inherited_init_subclass",
+        "testing/deprecated_test.py::test_subclassing_final_class_is_deprecated[ExceptionInfo]"
+      ]
+    },
+    "local_failures": {
+      "v2": [
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code"
+      ],
+      "v3": [
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code"
+      ],
+      "codex": [
+        "testing/deprecated_test.py::test_subclassing_abc_class_warns_at_user_code"
+      ]
+    },
+    "review_status": "promote",
+    "codex_review_replies": [
+      {
+        "action": "promote",
+        "risk": "The ABC warning test computes a line number one line ahead, but a blank line separates the calculation from the subclass definition. The warning can point to the correct class and still fail the assertion.",
+        "picks": [
+          {
+            "slot": 3,
+            "evidence": "        expected_lineno = sys._getframe().f_lineno + 1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15516,
+    "cohort": "previous",
+    "base": "f0b067d1921ab1fcb96aa484aa9ce0574e1fe8c0",
+    "merge": "3cbe5bef5752b44d35cb2d6f4fdfc2fac78e49af",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46574865491/job/142394881682",
+    "test_count": 4872,
+    "node_ids_sha256": "f808f94b69da02cc5a6c0d68a0443edd742c4fb8dad9b25e1d572566fce566d6",
+    "ci_failures": [
+      "testing/test_pytester.py::test_popen_honors_explicit_env",
+      "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+      "testing/test_pytester.py::test_pytester_outcomes_with_multiple_errors"
+    ],
+    "predictions": {
+      "v2": [
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env",
+        "testing/test_pytester.py::TestSysModulesSnapshot::test_remove_added",
+        "testing/test_pytester.py::test_pytest_addopts_before_pytester",
+        "testing/test_pytester.py::test_spawn_uses_tmphome",
+        "testing/test_pytester.py::test_pytester_subprocess_with_non_string_plugins",
+        "testing/test_pytester.py::test_assert_outcomes_after_pytest_error",
+        "testing/test_pytester.py::test_pytester_assert_outcomes_warnings",
+        "testing/test_pytester.py::test_pytester_with_doctest",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None"
+      ],
+      "v3": [
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env",
+        "testing/test_pytester.py::TestSysModulesSnapshot::test_remove_added",
+        "testing/test_pytester.py::test_pytest_addopts_before_pytester",
+        "testing/test_pytester.py::test_spawn_uses_tmphome",
+        "testing/test_pytester.py::test_pytester_subprocess_with_non_string_plugins",
+        "testing/test_pytester.py::test_assert_outcomes_after_pytest_error",
+        "testing/test_pytester.py::test_pytester_assert_outcomes_warnings",
+        "testing/test_pytester.py::test_pytester_with_doctest",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_popen_honors_explicit_env",
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_popen_stdin_bytes",
+        "testing/test_pytester.py::test_popen_stdin_pipe",
+        "testing/acceptance_test.py::test_no_brokenpipeerror_message",
+        "testing/test_pytester.py::test_run_stdin",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "testing/test_pytester.py::test_run_utf8_output",
+        "testing/test_pytester.py::test_run_undecodable_output"
+      ]
+    },
+    "local_failures": {
+      "v2": [
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env"
+      ],
+      "v3": [
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_popen_default_env_adds_cwd_to_pythonpath",
+        "testing/test_pytester.py::test_popen_honors_explicit_env"
+      ]
+    },
+    "review_status": "keep",
+    "codex_review_replies": [
+      {
+        "action": "keep",
+        "risk": "Slots 1 and 2 both call communicate() with the default closed stdin. Slot 10 documents a possible ValueError when flushing that pipe. Both new tests could fail before reaching their environment assertions."
+      }
+    ]
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "pr": 15497,
+    "cohort": "previous",
+    "base": "c9681d290148940d1c21959f40e51b698e92dacb",
+    "merge": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46246153648/job/141293748803",
+    "test_count": 4867,
+    "node_ids_sha256": "2013284b0c4980d388e4f702f298ffb0cd7acb5c9469993c85567d382fce0507",
+    "ci_failures": [
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+    ],
+    "predictions": {
+      "v2": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "testing/test_pytester.py::test_pytester_with_doctest",
+        "testing/test_pytester.py::test_pytester_runs_with_plugin",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_unicode_args",
+        "testing/test_pytester.py::TestSysPathsSnapshot::test_preserve_container[meta_path]",
+        "testing/test_pytester.py::test_make_hook_recorder",
+        "testing/test_pytester.py::test_pytester_subprocess_via_runpytest_arg",
+        "testing/test_pytester.py::test_pytester_assert_outcomes_warnings"
+      ],
+      "v3": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "testing/test_pytester.py::test_pytester_with_doctest",
+        "testing/test_pytester.py::test_pytester_runs_with_plugin",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_pytester.py::test_unicode_args",
+        "testing/test_pytester.py::TestSysPathsSnapshot::test_preserve_container[meta_path]",
+        "testing/test_pytester.py::test_make_hook_recorder",
+        "testing/test_pytester.py::test_pytester_subprocess_via_runpytest_arg",
+        "testing/test_pytester.py::test_pytester_assert_outcomes_warnings"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_pytester_with_doctest",
+        "testing/test_pytester.py::test_pytester_subprocess_via_runpytest_arg",
+        "testing/test_pytester.py::test_pytester_runs_with_plugin",
+        "testing/test_pytester.py::test_popen_default_stdin_stderr_and_stdin_None",
+        "testing/test_tmpdir.py::test_tmp_path_fixture",
+        "testing/test_tmpdir.py::TestConfigTmpPath::test_getbasetemp_custom_removes_old",
+        "testing/code/test_excinfo.py::test_cwd_deleted",
+        "testing/python/fixtures.py::TestRequestBasic::test_getfixturevalue_teardown_previously_requested_does_not_warn"
+      ]
+    },
+    "local_failures": {
+      "v2": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      ],
+      "v3": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      ],
+      "codex": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      ]
+    },
+    "review_status": "keep",
+    "codex_review_replies": [
+      {
+        "action": "keep",
+        "risk": "Both leading cases require a failing inner test’s artifact to survive a later pytester run. They exercise separate execution modes that may handle the new per-instance basetemp differently."
+      }
+    ]
+  }
+]

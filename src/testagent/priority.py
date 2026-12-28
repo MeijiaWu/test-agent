@@ -122,7 +122,7 @@ def read_ids(path: Path) -> list[str]:
 
 
 def prioritize(base: Path, head: Path, ids: Iterable[str], budget: int = 10,
-               coverage: dict | None = None) -> dict:
+               coverage: dict | None = None, *, _evidence=None) -> dict:
     """Use exact, current pytest IDs. An empty shortlist means run the full suite."""
     base, head = base.resolve(), head.resolve()
     if budget < 1 or not base.is_dir() or not head.is_dir():
@@ -161,6 +161,8 @@ def prioritize(base: Path, head: Path, ids: Iterable[str], budget: int = 10,
         old_phrases.update(_runtime_phrases(old_tree))
         new_phrases.update(_runtime_phrases(new_tree))
         before, after = old.splitlines(), new.splitlines()
+        if _evidence is not None:
+            _evidence.change(rel, before, after)
         affected = set()
         for op, i, j, k, m in SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
             if op == "equal":
@@ -198,6 +200,8 @@ def prioritize(base: Path, head: Path, ids: Iterable[str], budget: int = 10,
                 fanout[file, route[-2]] += 1
             start = min([node.lineno] + [d.lineno for d in node.decorator_list])
             body = " ".join(lines[start-1:node.end_lineno])
+            if _evidence is not None:
+                _evidence.test(file, name, lines, start, node.end_lineno)
             terms = _terms(body)
             size = node.end_lineno - start + 1
             freq.update(terms)

@@ -37,13 +37,24 @@ def main(argv=None):
     p.add_argument("--tests", type=Path, required=True)
     p.add_argument("--coverage", type=Path)
     p.add_argument("--budget", type=int, default=10)
+    p.add_argument("--agent", action="store_true",
+                   help="let the configured LLM review the first batch using source excerpts")
     a = ap.parse_args(argv)
     if a.cmd == "prioritize":
         from .priority import prioritize, read_ids
 
         try:
             coverage = json.loads(a.coverage.read_text()) if a.coverage else None
-            result = prioritize(a.base, a.head, read_ids(a.tests), a.budget, coverage)
+            ids = read_ids(a.tests)
+            if a.agent:
+                from .config import load
+                from .priority_agent import prioritize_with_agent, review_client
+
+                cfg = load(a.config, a.set)
+                result = prioritize_with_agent(a.base, a.head, ids, a.budget, coverage,
+                                               client_factory=lambda: review_client(cfg.llm))
+            else:
+                result = prioritize(a.base, a.head, ids, a.budget, coverage)
         except (OSError, ValueError, SyntaxError, TypeError, AttributeError) as exc:
             p.error(str(exc))
         print(json.dumps(result, indent=2))
