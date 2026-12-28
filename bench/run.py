@@ -7,8 +7,9 @@
     python bench/run.py --method agent --split test --serve qwen38-27b-q8
 
 ``--serve NAME`` starts llama-server for a profile of configs/models.yaml, waits until
-it is ready, runs against it and stops it at the end. The command, the model file and
-its fingerprint are saved in config.json, so a run says which model answered it.
+it is ready, runs against it and stops it at the end. ``--serve`` alone uses the profile
+named by ``default:``. The command, the model file and its fingerprint are saved in
+config.json, so a run says which model answered it.
 
 Outputs (runs/<run>/): predictions.jsonl (instance_id, model_name_or_path,
 model_patch, full_output), trajectories/<id>.json (full agent state, usage),
@@ -50,8 +51,9 @@ def main():
     ap.add_argument("--config", default=None)
     ap.add_argument("--set", action="append", default=[], metavar="section.key=value")
     ap.add_argument("--workdir", default=str(ROOT / "work"))
-    ap.add_argument("--serve", default=None, metavar="PROFILE",
-                    help="start llama-server for this profile of --models and stop it at the end")
+    ap.add_argument("--serve", nargs="?", const="", default=None, metavar="PROFILE",
+                    help="start llama-server for this profile of --models (without a name: its default "
+                         "profile) and stop it at the end")
     ap.add_argument("--models", default=str(ROOT / "configs" / "models.yaml"))
     a = ap.parse_args()
 
@@ -61,9 +63,9 @@ def main():
     (out / "trajectories").mkdir(parents=True, exist_ok=True)
     (out / "traces").mkdir(parents=True, exist_ok=True)
     served = None
-    if a.serve:
+    if a.serve is not None:
         try:
-            served = attach(cfg.llm, a.serve, a.models, out / "llama-server.log")
+            served = attach(cfg.llm, a.serve or None, a.models, out / "llama-server.log")
         except (ValueError, RuntimeError) as e:
             sys.exit(f"ERROR: {e}")
     (out / "config.json").write_text(json.dumps({"method": a.method, "split": a.split, "set": a.set,

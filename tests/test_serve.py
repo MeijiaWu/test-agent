@@ -97,6 +97,17 @@ def test_serving_starts_the_profile_reports_it_and_stops_it(rig, tmp_path, monke
     assert seen["llama_env"] == ["LLAMA_CACHE"]     # flags and key stay out: the command is the configuration
 
 
+def test_the_profile_file_can_name_a_default_and_shared_settings(rig):
+    _, config, _ = rig
+    shared = {**config, "default": "b", "args": ["-np", 2], "before": "echo shared", "after": "echo done"}
+    b = serve.describe(None, shared)
+    assert b["profile"] == "b" and b["command"][-2:] == ["-np", "2"] and b["before"] == "echo shared"
+    a = serve.describe("a", shared)                   # a profile's own settings win
+    assert a["command"][-2:] == ["-c", "4096"] and a["before"].startswith("echo before")
+    with pytest.raises(ValueError, match="no 'default:'"):
+        serve.describe(None, config)
+
+
 def test_the_default_model_name_is_the_profile_name_and_files_differ(rig):
     path, config, _ = rig
     a, b = serve.describe("a", config), serve.describe("b", config)
@@ -163,3 +174,27 @@ def test_match_model_finds_the_profile_that_reproduces_a_run(rig, tmp_path):
     assert lines[2].startswith("broken: failed -- RuntimeError")
     assert lines[3] == "reproduces the reference: b"
     assert json.loads(lines[4])["model"]["path"] == str(Path(tmp_path / "b.gguf"))
+
+
+def test_match_model_can_scan_a_folder_for_model_files(rig, tmp_path):
+    path, _, marks = rig
+    (tmp_path / "mmproj-b.gguf").write_text(OTHER)                     # a projector, not a model
+    (tmp_path / "big-00002-of-00003.gguf").write_text(OTHER)           # a later part of a split model
+    run = tmp_path / "old_run"
+    (run / "trajectories").mkdir(parents=True)
+    (run / "trajectories" / "toy-1.json").write_text(json.dumps(
+        {"analysis": IssueAnalysis.model_validate_json(OTHER).model_dump()}))
+    (run / "config.json").write_text(json.dumps({"config": {"llm": {"model": "qwen"}}}))
+    tasks = tmp_path / "tasks.jsonl"
+    tasks.write_text(json.dumps({"instance_id": "toy-1", "repo": "local/toy", "problem_statement": "x"}) + "\n")
+    done = subprocess.run([sys.executable, str(ROOT / "bench" / "match_model.py"), "--reference", str(run),
+                           "--scan", str(tmp_path), "--min-gb", "0", "--models", str(path), "--tasks", str(tasks),
+                           "--log-dir", str(tmp_path / "logs"), "--set", "llm.max_retries=0"],
+                          capture_output=True, text=True, cwd=ROOT)
+    assert done.returncode == 0, done.stderr[-2000:]
+    out = done.stdout
+    assert out.startswith("3 model file(s) to try:") and "mmproj" not in out and "00002" not in out
+    assert "b: 1/1 identical" in out and "broken: failed" in out and "reproduces the reference: b" in out
+    assert out.rstrip().endswith(f"default: b\nprofiles:\n  b:\n    model: {tmp_path / 'b.gguf'}\n"
+                                 "    alias: qwen    # reuse the cache of old_run")
+    assert marks.read_text().split() == ["before", "after"]            # the GPU is freed once, not per model

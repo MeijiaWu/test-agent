@@ -1,4 +1,4 @@
-# Model profiles for `python bench/run.py --serve NAME` and `python bench/match_model.py`.
+# Model profiles for `python bench/run.py --serve [NAME]` and `python bench/match_model.py`.
 # Copy to configs/models.yaml (not tracked by git) and set your own paths.
 #
 # The launcher starts llama-server for one profile on the port below, waits until it is
@@ -11,17 +11,21 @@ server: /home/you/llama.cpp/llama-server     # default: llama-server on PATH
 port: 8090                                   # a port of its own, so a running service keeps its port
 timeout: 900                                 # seconds to wait for a model to load
 
+default: qwen38-27b-q4                       # the profile `--serve` uses when no name is given
+
+# args, before and after written here apply to every profile. A profile can set its own.
+args: [-c, "65536", -np, "2"]                # llama-server flags, as a list of strings
+before: systemctl --user stop llama-server   # optional: runs first, e.g. to free the GPU
+after: systemctl --user start llama-server   # optional: runs last, also after a failure
+
 profiles:
-  qwen38-27b-q8:
-    model: /models/Qwen3.8-27B-Q8_0.gguf     # a local .gguf file
-    args: [-c, "65536", -np, "2"]            # any other llama-server flags, as a list of strings
+  qwen38-27b-q4:
+    model: /models/Qwen3.8-27B-Q4_K_M.gguf   # a local .gguf file
     # The model name sent with every request. The response cache is keyed by it, so two
     # profiles never share cached answers. The default is the profile name. Set it to the
     # name of an earlier run (the default config uses `qwen`) only to reuse that run's cache
-    # with the very same model.
+    # with the very same model. `bench/match_model.py` prints this line when it applies.
     alias: qwen
-    before: systemctl --user stop llama-server    # optional: runs first, e.g. to free the GPU
-    after: systemctl --user start llama-server    # optional: runs last, also after a failure
 
   qwen38-27b-ab-q4:
     hf: huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF:UD-Q4_K_XL   # or a Hugging Face repo:quant
