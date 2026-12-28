@@ -1,0 +1,2887 @@
+[
+ {
+  "repo": "more-itertools",
+  "ref": "a49d0c5db3087f8788b0c0c9cf11769e1240850d",
+  "selection": {
+   "match": "\\b(fix|fixes|fixed|bugfix|bug)\\b",
+   "first_parent_commits_scanned": 600,
+   "limit": 30
+  },
+  "python": "3.13.18",
+  "pytest": "9.2.0",
+  "results": [
+   {
+    "sha": "dee080e17b6f9130c3e381f49578caa258e08a36",
+    "date": "2026-12-24",
+    "title": "Fix relative seek after seeking past end",
+    "verdict": "valid",
+    "seconds": 16.9,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 632,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::SeekableTest::test_relative_seek_past_end",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: Lists differ: ['19'] != []"
+     }
+    ]
+   },
+   {
+    "sha": "e5e076557ad92641081b5c136fc2f47ae00c36de",
+    "date": "2026-12-10",
+    "title": "Merge branch 'sneha4175-fix/replace-empty-iterable-window'",
+    "verdict": "valid",
+    "seconds": 17.8,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 630,
+     "valid": 2
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::ReplaceTests::test_empty_iterable_window_size",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "subtest (window_size=2): AssertionError: Lists differ: [None] != []"
+     },
+     {
+      "id": "tests/test_more.py::ReplaceTests::test_empty_iterable_window_size_match",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: Lists differ: [9] != []"
+     }
+    ]
+   },
+   {
+    "sha": "73b4b905e7f8333c5bb3247a3a7dd48a0a3c3a03",
+    "date": "2026-12-01",
+    "title": "Merge branch 'arin30-fix-random-product-repeat-3'",
+    "verdict": "valid",
+    "seconds": 25.2,
+    "changed": {
+     "tests": [
+      "tests/test_recipes.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/recipes.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 145,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_recipes.py::RandomProductTests::test_negative_repeat",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "subtest (repeat=-1): AssertionError: ValueError not raised"
+     }
+    ]
+   },
+   {
+    "sha": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+    "date": "2026-11-17",
+    "title": "fix: honour a falsey key in all_unique",
+    "verdict": "valid",
+    "seconds": 20.6,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "docs/versions.rst",
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 626,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::AllUniqueTests::test_falsey_key_is_honoured",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: True != False"
+     }
+    ]
+   },
+   {
+    "sha": "de8d98968205993aca2bc1361d9036203190d42f",
+    "date": "2026-11-17",
+    "title": "Fix capitalization in combinatoric exception docstrings",
+    "verdict": "no_code_change",
+    "seconds": 0.3,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py",
+      "more_itertools/recipes.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "f42daddf205f335fea6e200dad46049f33e71221",
+    "date": "2026-11-03",
+    "title": "Fix numeric_range equality and hashing above sys.maxsize",
+    "verdict": "valid",
+    "seconds": 20.0,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 624,
+     "valid": 2
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::NumericRangeTests::test_eq_above_maxsize",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "subtest (args1=(0, 1000000000000000000000000000000, 1), args2=(0, 1000000000000000000000000000000, 1)): OverflowError: cannot fit 'int' into an index-sized integer"
+     },
+     {
+      "id": "tests/test_more.py::NumericRangeTests::test_hash_above_maxsize",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "subtest (args=(0, 1000000000000000000000000000000, 1)): OverflowError: cannot fit 'int' into an index-sized integer"
+     }
+    ]
+   },
+   {
+    "sha": "08dca284ba5446a026afdc34067b658f9da989eb",
+    "date": "2026-10-30",
+    "title": "fix: validate the chunk size in chunked_even",
+    "verdict": "valid",
+    "seconds": 16.8,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 622,
+     "valid": 2
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::ChunkedEvenTests::test_negative_chunk_size",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: \"n must be at least 0\" does not match \"Indices for islice() must be None or an integer: 0 <= x <= sys.maxsize.\""
+     },
+     {
+      "id": "tests/test_more.py::ChunkedEvenTests::test_zero_chunk_size",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "ValueError: Step for islice() must be a positive integer or None."
+     }
+    ]
+   },
+   {
+    "sha": "81c21a8db1c922260cd673841257fb9b112c1318",
+    "date": "2026-10-07",
+    "title": "Merge branch 'DawnofGenX-fix-bucket-falsey-validator-1308'",
+    "verdict": "valid",
+    "seconds": 17.2,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "docs/versions.rst",
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 619,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::BucketTests::test_falsey_validator_is_honoured",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: Lists differ: [10] != []"
+     }
+    ]
+   },
+   {
+    "sha": "540255d22f95ae7367075cd95caeeae83e28b611",
+    "date": "2026-09-17",
+    "title": "Issue #1287: Less aggressive fix for issue #1284",
+    "verdict": "no_tests",
+    "seconds": 0.2,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "b2f3aff7633057d234ec9186c18a53f4df306d08",
+    "date": "2026-09-14",
+    "title": "Fix one() and only() dropping a falsy user-supplied exception",
+    "verdict": "valid",
+    "seconds": 17.5,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "docs/versions.rst",
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 605,
+     "valid": 4
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::OneTests::test_falsy_custom_exception",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "ValueError: Expected exactly one item in iterable, but got 0, 1, and perhaps more."
+     },
+     {
+      "id": "tests/test_more.py::OneTests::test_too_long_does_not_evaluate_repr",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "RuntimeError: repr should not be called"
+     },
+     {
+      "id": "tests/test_more.py::OnlyTests::test_falsy_custom_exception",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "ValueError: Expected exactly one item in iterable, but got 1, 2, and perhaps more."
+     },
+     {
+      "id": "tests/test_more.py::OnlyTests::test_too_long_does_not_evaluate_repr",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "RuntimeError: repr should not be called"
+     }
+    ]
+   },
+   {
+    "sha": "cd47ab22e88241688ddc45f0c9e925ea3f50329d",
+    "date": "2026-09-10",
+    "title": "fix nonpositive item limits in constrained_batches",
+    "verdict": "valid",
+    "seconds": 18.2,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "docs/versions.rst",
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 603,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::ConstrainedBatchesTests::test_max_count_one",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_more.py::ConstrainedBatchesTests::test_nonpositive_max_count",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "subtest (max_count=0, items=[]): AssertionError: ValueError not raised"
+     }
+    ]
+   },
+   {
+    "sha": "926acab4ae876eea0697a885996efdf3a32bf0ac",
+    "date": "2026-09-08",
+    "title": "Fix/simplify `combination_with_replacement_index`",
+    "verdict": "valid",
+    "seconds": 19.8,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 600,
+     "valid": 2
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::CombinationWithReplacementIndexTests::test_invalid_none_values",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "subtest (element=(None,), iterable=[1, 2]): AssertionError: ValueError not raised"
+     },
+     {
+      "id": "tests/test_more.py::CombinationWithReplacementIndexTests::test_none_values",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "subtest (iterable=[1, None, 2], element=(None,)): AssertionError: 2 != 1"
+     }
+    ]
+   },
+   {
+    "sha": "da37f9de442b69fbcaa9f54fb042c2a6999473a6",
+    "date": "2026-07-13",
+    "title": "Fix stability in running_min and running_max",
+    "verdict": "valid",
+    "seconds": 15.6,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/recipes.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 587,
+     "valid": 2
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::TestRunningMax::test_stability",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: Lists differ: [<class 'int'>, <class 'float'>, <class 'fractions.Fraction'>] != [<class 'int'>, <class 'int'>, <class 'float'>]"
+     },
+     {
+      "id": "tests/test_more.py::TestRunningMin::test_stability",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: Lists differ: [<class 'int'>, <class 'float'>, <class 'fractions.Fraction'>] != [<class 'int'>, <class 'int'>, <class 'float'>]"
+     }
+    ]
+   },
+   {
+    "sha": "49c991e4e5f142c326de6b92478f58851544f7dd",
+    "date": "2026-06-17",
+    "title": "Merge branch 'gaoflow-fix-iter-index-negative-bounds'",
+    "verdict": "valid",
+    "seconds": 19.9,
+    "changed": {
+     "tests": [
+      "tests/test_recipes.py"
+     ],
+     "test_support": [],
+     "source": [
+      "docs/versions.rst",
+      "more_itertools/recipes.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 140,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_recipes.py::IterIndexTests::test_negative_start_and_stop",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "subtest (kwargs={'start': -3}, wrapper=<built-in function iter>): ValueError: Indices for islice() must be None or an integer: 0 <= x <= sys.maxsize."
+     }
+    ]
+   },
+   {
+    "sha": "0c48044a70bae53fed919526bb1229d459a3e496",
+    "date": "2026-06-08",
+    "title": "Fix typos in lstrip and consecutive_groups docstrings",
+    "verdict": "no_code_change",
+    "seconds": 0.2,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "date": "2026-04-13",
+    "title": "Fix empty ranges in numeric_range.__reversed__",
+    "verdict": "valid",
+    "seconds": 14.8,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 575,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::NumericRangeTests::test_empty_reversed",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "IndexError: numeric range object index out of range"
+     }
+    ]
+   },
+   {
+    "sha": "5d5c163abf2c16fa6d18c5c8baa874a7a95aa678",
+    "date": "2026-04-07",
+    "title": "Fix typo",
+    "verdict": "no_code_change",
+    "seconds": 0.2,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "e4d2a4a2a97246a73856754b2c4866d7f41d4875",
+    "date": "2026-03-31",
+    "title": "fix: prevent _marker exposure to user predicates in replace() and locate()",
+    "verdict": "no_valid_test",
+    "seconds": 9.7,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 575
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::LocateTests::test_window_size_large",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_more.py::ReplaceTests::test_window_size_large",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_more.py::RlocateTests::test_window_size_large",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "3bbe636e23bdfa359d80e6851e0c37abbc860d4c",
+    "date": "2026-03-17",
+    "title": "Fix numeric_range slicing with negative step returning empty range",
+    "verdict": "valid",
+    "seconds": 15.0,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 566,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::NumericRangeTests::test_get_item_by_slice",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: numeric_range(2.0, 12.0, 2.0) != numeric_range(10.0, 0.0, 2.0)"
+     }
+    ]
+   },
+   {
+    "sha": "c0ed9d187906d202b9276a0750b3c377584cb75f",
+    "date": "2026-02-02",
+    "title": "More fixes for repeat with iterator arguments",
+    "verdict": "valid",
+    "seconds": 16.2,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 565,
+     "valid": 2
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::GrayProductTests::test_repeat_with_iterators",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "ValueError: each iterable must have two or more items"
+     },
+     {
+      "id": "tests/test_more.py::PartialProductTests::test_repeat_with_iterators",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: Lists differ: [('a', 'd', 'b', 'e'), ('c', 'd', 'b', 'e'), ('c', 'f', 'b', 'e')] != [('a', 'd', 'a', 'd'), ('b', 'd', 'a', 'd'), ('c', 'd'[139 c..."
+     }
+    ]
+   },
+   {
+    "sha": "8962760bc0a12973f6f673dd039c1db63ec6849c",
+    "date": "2025-11-24",
+    "title": "Fix typos",
+    "verdict": "no_code_change",
+    "seconds": 0.2,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "docs/conf.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "22cf656cc0458cfcee2286c0a02369da000023ad",
+    "date": "2025-11-03",
+    "title": "Fix bug for negative inputs to exactly_n(). Optimize code a bit.",
+    "verdict": "valid",
+    "seconds": 10.3,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 555,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::ExactlyNTests::test_false",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "ValueError: Indices for islice() must be None or an integer: 0 <= x <= sys.maxsize."
+     },
+     {
+      "id": "tests/test_more.py::ExactlyNTests::test_true",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "5a1d64d1915df11481dcd31ffaf7165419064116",
+    "date": "2025-10-10",
+    "title": "Fix product_index() with iterator input",
+    "verdict": "valid",
+    "seconds": 10.2,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 554,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::ProductIndexTests::test_iterator_input",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "TypeError: object of type 'list_iterator' has no len()"
+     }
+    ]
+   },
+   {
+    "sha": "9d134e58814fa6a47e509b1339fe6fa8d06e6604",
+    "date": "2025-08-06",
+    "title": "docs: Fix invisible REPL output in HTML dark mode",
+    "verdict": "no_code_change",
+    "seconds": 0.0,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "docs/conf.py",
+      "docs/requirements.txt"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "95d91e4e905053e2c0db17bf659ab5d5046d61fb",
+    "date": "2025-07-29",
+    "title": "Fix linespacing",
+    "verdict": "no_code_change",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "e048f12741c15e18d64203bfa2319ef8bdb5d75a",
+    "date": "2025-07-28",
+    "title": "Fix docstring and comment in private _nth_prime_bounds function",
+    "verdict": "no_code_change",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "89172166167a5323c19ecb45fee49f191ea49bcd",
+    "date": "2025-07-16",
+    "title": "Issue 1029: fix batched IDE/help() docs",
+    "verdict": "no_tests",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "more_itertools/recipes.py",
+      "more_itertools/recipes.pyi"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "7de169f7ad39eb1f95f8358225476e6f1a59d3d7",
+    "date": "2025-07-14",
+    "title": "Issue 1001: fix last() when __reversed__ is None",
+    "verdict": "valid",
+    "seconds": 7.4,
+    "changed": {
+     "tests": [
+      "tests/test_more.py"
+     ],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 543,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_more.py::LastTests::test_reversed_is_none",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "ValueError: last() was called on an empty iterable, and no default value was provided."
+     }
+    ]
+   },
+   {
+    "sha": "f7476246b401b6d13bc9a0a4b3ea98ad78aae1ac",
+    "date": "2025-07-07",
+    "title": "Fix up operator imports",
+    "verdict": "no_tests",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "c59208ff92a4730ece4813b6319370f514c3bd1b",
+    "date": "2025-06-30",
+    "title": "Fix 1009: Confused docstring for minmax()",
+    "verdict": "no_code_change",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "more_itertools/more.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   }
+  ]
+ },
+ {
+  "repo": "click",
+  "ref": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+  "selection": {
+   "match": "\\b(fix|fixes|fixed|bugfix|bug)\\b",
+   "first_parent_commits_scanned": 600,
+   "limit": 30
+  },
+  "python": "3.13.18",
+  "pytest": "9.2.0",
+  "results": [
+   {
+    "sha": "fc5c7f45da0a4443f60ba2d322fe4bf829977739",
+    "date": "2026-08-16",
+    "title": "Fix error reporting on Windows when an error is raised in the pager  (#3764)",
+    "verdict": "valid",
+    "seconds": 3.5,
+    "changed": {
+     "tests": [
+      "tests/test_termui.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.md",
+      "src/click/_termui_impl.py"
+     ]
+    },
+    "rows": {
+     "unverified": 4,
+     "no_signal": 237,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_termui.py::test_tempfile_pager_closes_file_before_unlink",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: temp file still open when unlink ran; on Windows this raises PermissionError [WinError 32] and masks the real error"
+     }
+    ]
+   },
+   {
+    "sha": "00e592cea702e0b2caa0dee42489fdb1c22cd845",
+    "date": "2026-07-24",
+    "title": "Pre-8.5.0 release changelog and doc fixes (#3697)",
+    "verdict": "no_tests",
+    "seconds": 0.2,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "CHANGES.md",
+      "docs/arguments.md",
+      "docs/documentation.md",
+      "docs/option-decorators.md",
+      "docs/shell-completion.md",
+      "docs/utils.md",
+      "src/click/_compat.py",
+      "src/click/core.py",
+      "src/click/shell_completion.py",
+      "src/click/termui.py",
+      "src/click/utils.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "b67832c2167e5b0ff6764a8c04a0a9087e697b5a",
+    "date": "2026-07-09",
+    "title": "Fix parsing when a parameter is named `help` (#3678)",
+    "verdict": "valid",
+    "seconds": 10.7,
+    "changed": {
+     "tests": [
+      "tests/test_basic.py",
+      "tests/test_info_dict.py",
+      "tests/test_options.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.md",
+      "docs/documentation.md",
+      "src/click/core.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 766,
+     "valid": 10
+    },
+    "evidence": [
+     {
+      "id": "tests/test_basic.py::test_option_reusing_help_flag",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_basic.py::test_param_named_help[argument]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'help' == '_click_default_help'"
+     },
+     {
+      "id": "tests/test_basic.py::test_param_named_help[custom-flags]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'man' == '_click_default_help'"
+     },
+     {
+      "id": "tests/test_basic.py::test_param_named_help[no-collision]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'help' == '_click_default_help'"
+     },
+     {
+      "id": "tests/test_basic.py::test_param_named_help[option]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'help' == '_click_default_help'"
+     },
+     {
+      "id": "tests/test_basic.py::test_param_squatting_help_option_name",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted."
+     },
+     {
+      "id": "tests/test_info_dict.py::test_command[Command]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert {'name': 'hel...g': None, ...} == {'name': 'hel...g': None, ...}"
+     },
+     {
+      "id": "tests/test_info_dict.py::test_command[Group]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert {'name': 'cli...g': None, ...} == {'name': 'cli...g': None, ...}"
+     },
+     {
+      "id": "tests/test_info_dict.py::test_command[Nested Group]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert {'name': 'bas...g': None, ...} == {'name': 'bas...g': None, ...}"
+     },
+     {
+      "id": "tests/test_info_dict.py::test_context",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert {'command': {...s': True, ...} == {'command': {...s': True, ...}"
+     },
+     {
+      "id": "tests/test_options.py::test_argument_sharing_param_name_warning",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted."
+     },
+     {
+      "id": "tests/test_options.py::test_options_sharing_name_no_warning",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "c3535905c77a29afc84861b29d3ad366ce5451bd",
+    "date": "2026-05-23",
+    "title": "Fix broken fish completion and multiline help string",
+    "verdict": "valid",
+    "seconds": 3.1,
+    "changed": {
+     "tests": [
+      "tests/test_shell_completion.py"
+     ],
+     "test_support": [],
+     "source": [
+      "src/click/shell_completion.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 50,
+     "valid": 3
+    },
+    "evidence": [
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[bash-env0-plain,a\\nplain,b\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[bash-env1-plain,b\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[fish-env4-plain,a\\nplain,b\\tbee\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'plain\\na\\n_\\nplain\\nb\\nbee\\n' == 'plain,a\\nplain,b\\tbee\\n'"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[fish-env5-plain,b\\tbee\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'plain\\nb\\nbee\\n' == 'plain,b\\tbee\\n'"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[fish-env6-plain,b\\tbee\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'plain\\nb\\nbee\\n' == 'plain,b\\tbee\\n'"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[zsh-env2-plain\\na\\n_\\nplain\\nb\\nbee\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[zsh-env3-plain\\nb\\nbee\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "3bb230dcd5d751f8605b46e9df5a541639d5fd4e",
+    "date": "2026-05-16",
+    "title": "WIP: Fix `HelpFormatter.write_usage` producing spurious characters (#3434)",
+    "verdict": "valid",
+    "seconds": 2.7,
+    "changed": {
+     "tests": [
+      "tests/test_formatting.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/formatting.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 28,
+     "valid": 7
+    },
+    "evidence": [
+     {
+      "id": "tests/test_formatting.py::test_command_write_usage_no_args[empty-options-metavar-no-params]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '' == 'Usage: cli'"
+     },
+     {
+      "id": "tests/test_formatting.py::test_command_write_usage_no_args[none-options-metavar-no-params]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '' == 'Usage: cli'"
+     },
+     {
+      "id": "tests/test_formatting.py::test_help_formatter_write_usage[empty-args-custom-prefix]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '\\n' == 'Run: Program\\n'"
+     },
+     {
+      "id": "tests/test_formatting.py::test_help_formatter_write_usage[empty-args-default-prefix]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '\\n' == 'Usage: Program\\n'"
+     },
+     {
+      "id": "tests/test_formatting.py::test_help_formatter_write_usage[empty-args-indented]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '\\n' == 'Usage: Program\\n'"
+     },
+     {
+      "id": "tests/test_formatting.py::test_help_formatter_write_usage[empty-args-long-prog]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'Usage: VeryL...gramName \\n\\n' == 'Usage: VeryLongProgramName\\n'"
+     },
+     {
+      "id": "tests/test_formatting.py::test_help_formatter_write_usage[with-args-default-prefix]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_formatting.py::test_help_formatter_write_usage_without_args_styled_prefix",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '\\n' == 'Usage: cli\\n'"
+     }
+    ]
+   },
+   {
+    "sha": "73e155006526575548d143ef519995f540547e52",
+    "date": "2026-05-04",
+    "title": "Fix sentinel typing and its uses in parser (#3396)",
+    "verdict": "no_tests",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "src/click/_utils.py",
+      "src/click/core.py",
+      "src/click/parser.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+    "date": "2026-04-30",
+    "title": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)",
+    "verdict": "valid",
+    "seconds": 2.9,
+    "changed": {
+     "tests": [
+      "tests/test_shell_completion.py"
+     ],
+     "test_support": [],
+     "source": [
+      ".gitignore",
+      "CHANGES.rst",
+      "src/click/shell_completion.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 49,
+     "valid": 4
+    },
+    "evidence": [
+     {
+      "id": "tests/test_shell_completion.py::test_fish_multiline_help_complete",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "Failed: --at completion not found in output"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[bash-env0-plain,a\\nplain,b\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[bash-env1-plain,b\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[fish-env4-plain\\na\\n_\\nplain\\nb\\nbee\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'plain,a\\nplain,b\\tbee\\n' == 'plain\\na\\n_\\nplain\\nb\\nbee\\n'"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[fish-env5-plain\\nb\\nbee\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'plain,b\\tbee\\n' == 'plain\\nb\\nbee\\n'"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[fish-env6-plain\\nb\\nbee\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'plain,b\\tbee\\n' == 'plain\\nb\\nbee\\n'"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[zsh-env2-plain\\na\\n_\\nplain\\nb\\nbee\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[zsh-env3-plain\\nb\\nbee\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "c5cced7b3096804567688df645194e3ed3dfa88b",
+    "date": "2026-04-30",
+    "title": "fix: `_termui_impl.open_url()` — 'start' on Windows is a cmd built-in, not an executable (#3186)",
+    "verdict": "no_tests",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/_termui_impl.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "2468b70997a6ec27ced4b4867954c90da3f92075",
+    "date": "2026-04-29",
+    "title": "Fix readline backspace/line-wrapping on linux (#2969)",
+    "verdict": "valid",
+    "seconds": 3.6,
+    "changed": {
+     "tests": [
+      "tests/test_utils.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/termui.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 141,
+     "valid": 6
+    },
+    "evidence": [
+     {
+      "id": "tests/test_utils.py::test_echo_writing_to_standard_error",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert ' ' == ''"
+     },
+     {
+      "id": "tests/test_utils.py::test_full_prompt_passed_to_readline[confirm]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert [' '] == ['OK [y/N]: ']"
+     },
+     {
+      "id": "tests/test_utils.py::test_full_prompt_passed_to_readline[prompt-custom-suffix]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert ['.'] == ['IP.']"
+     },
+     {
+      "id": "tests/test_utils.py::test_full_prompt_passed_to_readline[prompt-hidden]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert [' '] == ['Pw: ']"
+     },
+     {
+      "id": "tests/test_utils.py::test_full_prompt_passed_to_readline[prompt]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert [' '] == ['Name: ']"
+     },
+     {
+      "id": "tests/test_utils.py::test_prompts_abort",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'Password:\\ninterrupted\\n' == '\\ninterrupted\\n'"
+     }
+    ]
+   },
+   {
+    "sha": "0cd28d6548f92e46396e0ffdd19ec5ea75b4b5e4",
+    "date": "2026-04-29",
+    "title": "fix help hint showing shadowed option name (#3208)",
+    "verdict": "valid",
+    "seconds": 2.7,
+    "changed": {
+     "tests": [
+      "tests/test_formatting.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/exceptions.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 20,
+     "valid": 3
+    },
+    "evidence": [
+     {
+      "id": "tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names0-extra_options0-Try 'cli foo --help' for help.]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert \"Try 'cli foo --help' for help.\" in ['Usage: cli foo [OPTIONS] REQUIRED_ARG', \"Try 'cli foo -h' fo..."
+     },
+     {
+      "id": "tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names1-extra_options1-Try 'cli foo --help' for help.]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert \"Try 'cli foo --help' for help.\" in ['Usage: cli foo [OPTIONS] REQUIRED_ARG', \"Try 'cli foo -h' fo..."
+     },
+     {
+      "id": "tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names2-extra_options2-Try 'cli foo -h' for help.]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names3-extra_options3-None]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names4-extra_options4-Try 'cli foo --man' for help.]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names5-extra_options5-Try 'cli foo --help' for help.]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert \"Try 'cli foo --help' for help.\" in ['Usage: cli foo [OPTIONS] REQUIRED_ARG', \"Try 'cli foo -h' fo..."
+     }
+    ]
+   },
+   {
+    "sha": "63ea71f9b0544b7c4ba21385a1164a7b29b17e42",
+    "date": "2026-04-08",
+    "title": "Document and fix command sanitizing with `shlex.split` (#3245)",
+    "verdict": "valid",
+    "seconds": 3.6,
+    "changed": {
+     "tests": [
+      "tests/test_termui.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/_termui_impl.py"
+     ]
+    },
+    "rows": {
+     "unverified": 4,
+     "no_signal": 150,
+     "valid": 7
+    },
+    "evidence": [
+     {
+      "id": "tests/test_termui.py::test_editor_env_passed_through",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_termui.py::test_editor_failure_exception",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_termui.py::test_editor_nonexistent_exception",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_termui.py::test_editor_path_normalization[command with flags (pr 1477)]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 'less -FRSX \"f.txt\"' == ['less', '-FRSX', 'f.txt']"
+     },
+     {
+      "id": "tests/test_termui.py::test_editor_path_normalization[editor with args]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 'myeditor --wait --flag \"file1.txt\" \"file2.txt\"' == ['myeditor', '--wait', '--flag', 'file1.txt', 'file2.txt']"
+     },
+     {
+      "id": "tests/test_termui.py::test_editor_path_normalization[escaped space in unix path (issue 1026)]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert '/Applications/Sublime\\\\ Text.app/Contents/SharedSupport/bin/subl \"f.txt\"' == ['/Applications/Sublime Text.app/Contents/SharedS..."
+     },
+     {
+      "id": "tests/test_termui.py::test_editor_path_normalization[quoted command with args (issue 1026)]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert '\"my command\" --option value arg \"f.txt\"' == ['my command', '--option', 'value', 'arg', 'f.txt']"
+     },
+     {
+      "id": "tests/test_termui.py::test_editor_path_normalization[quoted windows path with spaces (issue 1026)]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert '\"C:\\\\Program Files\\\\Sublime Text 3\\\\sublime_text.exe\" \"f.txt\"' == ['C:\\\\Program Files\\\\Sublime Text 3\\\\sublime_text.exe',..."
+     },
+     {
+      "id": "tests/test_termui.py::test_editor_path_normalization[shell metacharacters in filename]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 'vi \"file\"; rm -rf / ; echo \"\"' == ['vi', 'file\"; rm -rf / ; echo \"']"
+     },
+     {
+      "id": "tests/test_termui.py::test_editor_path_normalization[unix absolute path]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert '/usr/bin/vim \"f.txt\"' == ['/usr/bin/vim', 'f.txt']"
+     }
+    ]
+   },
+   {
+    "sha": "1458800409ed12076f18451889b0857db36aa522",
+    "date": "2026-04-08",
+    "title": "Fix speculative empty string check (#3299)",
+    "verdict": "valid",
+    "seconds": 4.9,
+    "changed": {
+     "tests": [
+      "tests/test_options.py"
+     ],
+     "test_support": [],
+     "source": [
+      "src/click/core.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 551,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_options.py::test_show_default_with_empty_string[empty-string]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_show_default_with_empty_string[non-string-comparable-object]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "ValueError: cannot compare to string"
+     }
+    ]
+   },
+   {
+    "sha": "5850ef97230f84c74d0234ab0f30f23b398a6eee",
+    "date": "2026-03-01",
+    "title": "Fix callable ``flag_value`` being instantiated when used as a default (#3225)",
+    "verdict": "valid",
+    "seconds": 7.7,
+    "changed": {
+     "tests": [
+      "tests/test_defaults.py",
+      "tests/test_options.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/core.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 577,
+     "valid": 7
+    },
+    "evidence": [
+     {
+      "id": "tests/test_defaults.py::test_default_map_with_callable_flag_value[None-args0-_Marker]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert '<test_defaul...7f891a6c4440>' == \"<class 'test...lts._Marker'>\""
+     },
+     {
+      "id": "tests/test_defaults.py::test_default_map_with_callable_flag_value[None-args1-_Marker]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_defaults.py::test_default_map_with_callable_flag_value[default_map2-args2-from-map]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_defaults.py::test_default_map_with_callable_flag_value[default_map3-args3-lazy-map]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_defaults.py::test_default_map_with_callable_flag_value[default_map4-args4-None]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_defaults.py::test_default_map_with_callable_flag_value[default_map5-args5-_Marker]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_default_map",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_get_default_override[opt_params0-True-Class1]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert <class 'test_options.Class1'> is True"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_get_default_override[opt_params1-True-upper]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'upper' is True"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_get_default_override[opt_params2-custom-custom]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_get_default_override[opt_params3-Sentinel.UNSET-Sentinel.UNSET]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_not_instantiated[opt_params0-args0-Class1]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert '<test_option...7f9f9c31fbb0>' == \"<class 'test...ions.Class1'>\""
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_not_instantiated[opt_params1-args1-Class1]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_not_instantiated[opt_params2-args2-<class 'test_options.Class1'>]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert \"'<test_optio...f9f9c3a7bf0>'\" == '\"<class \\'te...ns.Class1\\'>\"'"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_not_instantiated[opt_params3-args3-<class 'test_options.Class1'>]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_not_instantiated[opt_params4-args4-<test_options.Class1 object at 0x[0-9A-Fa-f]+>]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_not_instantiated[opt_params5-args5-<test_options.Class2 object at 0x[0-9A-Fa-f]+>]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_not_instantiated[opt_params6-args6-upper]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_not_instantiated[opt_params7-args7-upper]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_callable_flag_value_show_default",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params0-opt2_params0-args0-None]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params1-opt2_params1-args1-EngineType.OSS]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params10-opt2_params10-args10-Class2]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params11-opt2_params11-args11-'<test_options.Class1 object at 0x[0-9A-Fa-f]+>']",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params12-opt2_params12-args12-'<test_options.Class2 object at 0x[0-9A-Fa-f]+>']",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params13-opt2_params13-args13-<test_options.Class1 object at 0x[0-9A-Fa-f]+>]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params14-opt2_params14-args14-<test_options.Class2 object at 0x[0-9A-Fa-f]+>]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params15-opt2_params15-args15-1]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params16-opt2_params16-args16-1]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params2-opt2_params2-args2-EngineType.PRO]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params3-opt2_params3-args3-<class 'test_options.Class1'>]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert \"'<test_optio...f9f9ccc5940>'\" == '\"<class \\'te...ns.Class1\\'>\"'"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params4-opt2_params4-args4-<class 'test_options.Class1'>]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params5-opt2_params5-args5-<class 'test_options.Class2'>]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params6-opt2_params6-args6-True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params7-opt2_params7-args7-None]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params8-opt2_params8-args8-Class1]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert '<test_option...7f9f9cd7d950>' == \"<class 'test...ions.Class1'>\""
+     },
+     {
+      "id": "tests/test_options.py::test_custom_type_flag_value_dual_options[opt1_params9-opt2_params9-args9-Class1]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "ebcd548d50662bc8fa4f8b9ec7fe13cb8310bfaa",
+    "date": "2025-11-19",
+    "title": "Fix handling of options which set both is_flag=False and flag_value=... (#3152)",
+    "verdict": "valid",
+    "seconds": 6.1,
+    "changed": {
+     "tests": [
+      "tests/test_options.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/core.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 535,
+     "valid": 2
+    },
+    "evidence": [
+     {
+      "id": "tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[int-args3-0\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[int-args4-1\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 2 == 0"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[int-args5-2\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[str-args0-Default\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[str-args1-FlagValue\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 2 == 0"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[str-args2-value\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "8533c966b84783718e74286aa7b098f3ff1e9221",
+    "date": "2025-10-01",
+    "title": "Fix rendering when `prompt_suffix` is empty (#3021)",
+    "verdict": "valid",
+    "seconds": 4.2,
+    "changed": {
+     "tests": [
+      "tests/test_utils.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/termui.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 142,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_utils.py::test_echo_writing_to_standard_error",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'Prompt to st...th no suffix ' == 'Prompt to st...ith no suffix'"
+     }
+    ]
+   },
+   {
+    "sha": "5f86603a84e12bdec1584c15c9f982740e613c45",
+    "date": "2025-10-01",
+    "title": "Fix _pipepager()/_tempfilepage() to work with multi-call binaries (#2944)",
+    "verdict": "no_tests",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "src/click/_termui_impl.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "27aaed3fe5bcd6adedd6e91de234914af9859cf1",
+    "date": "2025-09-24",
+    "title": "Fix default handling to defer `UNSET` normalization (#3079)",
+    "verdict": "valid",
+    "seconds": 2.7,
+    "changed": {
+     "tests": [
+      "tests/test_defaults.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/core.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 5,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_defaults.py::test_shared_param_prefers_first_default",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'green' in '\\n'"
+     }
+    ]
+   },
+   {
+    "sha": "701b313160be12752e49b3f7cea32402c0969a69",
+    "date": "2025-08-09",
+    "title": "Fix completions for quoted/escaped parameters in Fish (#3013)",
+    "verdict": "valid",
+    "seconds": 3.4,
+    "changed": {
+     "tests": [
+      "tests/test_shell_completion.py"
+     ],
+     "test_support": [],
+     "source": [
+      "src/click/shell_completion.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 51,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[bash-env0-plain,a\\nplain,b\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[bash-env1-plain,b\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[fish-env4-plain,a\\nplain,b\\tbee\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[fish-env5-plain,b\\tbee\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[fish-env6-plain,b\\tbee\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '\\n' == 'plain,b\\tbee\\n'"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[zsh-env2-plain\\na\\n_\\nplain\\nb\\nbee\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_full_complete[zsh-env3-plain\\nb\\nbee\\n]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "737bfbd3122d96d41924323a3f45a8021c30d4c8",
+    "date": "2025-07-22",
+    "title": "fix a race in `click.testing.StreamMixer`'s finalization, seen in a multi-threaded context (#2991)",
+    "verdict": "no_valid_test",
+    "seconds": 2.2,
+    "changed": {
+     "tests": [
+      "tests/test_testing.py"
+     ],
+     "test_support": [],
+     "source": [
+      "src/click/testing.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 26
+    },
+    "evidence": [
+     {
+      "id": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_testing.py::test_isolation_stderr_errors",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "eaf33a957975e7d0943fad8d2b4b905b6bd98cb9",
+    "date": "2025-07-22",
+    "title": "Fix rendering of Enum choices' default (#3004)",
+    "verdict": "valid",
+    "seconds": 4.6,
+    "changed": {
+     "tests": [
+      "tests/test_options.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/core.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 295,
+     "valid": 5
+    },
+    "evidence": [
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[Color-Color.GREEN-GREEN]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[default: GREEN]' in 'Usage: cli-with-choices [OPTIONS]\\n\\nOptions:\\n  -g [RED|GREEN|BLUE]  [default: Color.GREEN]\\n  --help  ..."
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[ColorInt-2-GREEN]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[default: GREEN]' in 'Usage: cli-with-choices [OPTIONS]\\n\\nOptions:\\n  -g [RED|GREEN|BLUE]  [default: 2]\\n  --help               Show..."
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[HashType-HashType.SHA1-SHA1]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[default: SHA1]' in 'Usage: cli-with-choices [OPTIONS]\\n\\nOptions:\\n  -g [MD5|SHA1]  [default: HashType.SHA1]\\n  --help   ..."
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[HashType-SHA1-SHA1]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[Letter-b-B]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[default: B]' in 'Usage: cli-with-choices [OPTIONS]\\n\\nOptions:\\n  -g [A|B]  [default: b]\\n  --help    Show this message and exit.\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[Number-2-TWO]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[default: TWO]' in 'Usage: cli-with-choices [OPTIONS]\\n\\nOptions:\\n  -g [ONE|TWO]  [default: 2]\\n  --help        Show this message and ex..."
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices0-bar-bar]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices1-random-random]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices10-foo-foo]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices11-1-1]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices2-None-None]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices3-0-0]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices4-0.0-0.0]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices5-2-2]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices6-2-2]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices7-2.0-2.0]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices8-True-True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_choice_default_rendering[choices9-False-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[bool choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[enum choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[flag enum choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[float choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[int choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[int enum choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[int flag enum choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[str enum choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[text choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[text/int choices]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "a1235aacb1be55dc66ddcfefbf64dec44b6ab54d",
+    "date": "2025-07-21",
+    "title": "Fix Zsh completions with colons (#2846)",
+    "verdict": "valid",
+    "seconds": 4.2,
+    "changed": {
+     "tests": [
+      "tests/test_shell_completion.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/shell_completion.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 47,
+     "valid": 3
+    },
+    "evidence": [
+     {
+      "id": "tests/test_shell_completion.py::test_zsh_full_complete_with_colons[env0-plain\\na\\n_\\nplain\\nb\\nbee\\nplain\\nc\\\\:d\\ncee:dee\\nplain\\nc:e\\n_\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'plain\\na\\n_\\...ain\\nc:e\\n_\\n' == 'plain\\na\\n_\\...ain\\nc:e\\n_\\n'"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_zsh_full_complete_with_colons[env1-plain\\nc\\\\:d\\ncee:dee\\nplain\\nc:e\\n_\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'plain\\nc:d\\n...ain\\nc:e\\n_\\n' == 'plain\\nc\\\\:d...ain\\nc:e\\n_\\n'"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_zsh_full_complete_with_colons[env2-plain\\nc\\\\:d\\ncee:dee\\nplain\\nc:e\\n_\\n]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'plain\\nc:d\\n...ain\\nc:e\\n_\\n' == 'plain\\nc\\\\:d...ain\\nc:e\\n_\\n'"
+     }
+    ]
+   },
+   {
+    "sha": "565f36d5bc4a15d304337b749e113fb4477b1843",
+    "date": "2025-07-01",
+    "title": "Fix reconciliation of envvar with `default`, `flag_value` and `type` parameters for flag options (#2956)",
+    "verdict": "valid",
+    "seconds": 14.8,
+    "changed": {
+     "tests": [
+      "tests/test_arguments.py",
+      "tests/test_basic.py",
+      "tests/test_imports.py",
+      "tests/test_options.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "docs/options.md",
+      "src/click/core.py",
+      "src/click/types.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 256,
+     "unverified": 1,
+     "valid": 63
+    },
+    "evidence": [
+     {
+      "id": "tests/test_basic.py",
+      "before": null,
+      "after": null,
+      "verdict": "unverified",
+      "note": "on the new code: not collected: pytest.PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated."
+     },
+     {
+      "id": "tests/test_options.py::test_bool_flag_auto_detection[bool flag_value]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_bool_flag_auto_detection[bool non-flag [False]]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_bool_flag_auto_detection[bool non-flag [None]]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_bool_flag_auto_detection[bool non-flag [True]]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_bool_flag_auto_detection[int option]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_bool_flag_auto_detection[is_flag=True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_bool_flag_auto_detection[non-bool flag_value]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_bool_flag_auto_detection[secondary option [implicit flag]]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_bad_values[SHOUT-00]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 0 == 2"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_bad_values[SHOUT-01]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 0 == 2"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_bad_values[SHOUT-10]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 0 == 2"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_bad_values[SHOUT-11]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 0 == 2"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_bad_values[SHOUT-None]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 0 == 2"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_bad_values[SHOUT-randomstring]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 0 == 2"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_bad_values[SHOUT-tr ue]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert 0 == 2"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[  SHOUT  -False-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[  SHOUT  -True-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[NO_SHOUT-False-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[NO_SHOUT-True-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[RANDOM-True-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT  -False-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT  -True-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-       -False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'shout: True\\n' == 'shout: False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT- -False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'shout: True\\n' == 'shout: False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT- false -False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'shout: True\\n' == 'shout: False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT- false-False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'shout: True\\n' == 'shout: False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT- true -True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT- true-True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT--False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-0-False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'shout: True\\n' == 'shout: False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-1-True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-FALSE-False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'shout: True\\n' == 'shout: False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-FaLsE-False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'shout: True\\n' == 'shout: False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-False-False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'shout: True\\n' == 'shout: False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-None-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-TRUE-True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-TruE-True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-True-True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_boolean_envvar_normalization[SHOUT-f-False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'shout: True\\n' == 'shout: False\\n'"
+     }
+    ]
+   },
+   {
+    "sha": "b7cf06970e40a3144eb963ff34ed7c38934afb40",
+    "date": "2025-05-20",
+    "title": "fix shell completion for nested groups (#2935)",
+    "verdict": "valid",
+    "seconds": 2.8,
+    "changed": {
+     "tests": [
+      "tests/test_shell_completion.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/shell_completion.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 43,
+     "valid": 4
+    },
+    "evidence": [
+     {
+      "id": "tests/test_shell_completion.py::test_nested_group[args0--expect0]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_nested_group[args1--expect1]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_nested_group[args2--expect2]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert ['full'] == ['data']"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_nested_group[args3---expect3]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert ['--help'] == ['--verbose', '--help']"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_nested_group[args4--expect4]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert ['full'] == []"
+     },
+     {
+      "id": "tests/test_shell_completion.py::test_nested_group[args5---expect5]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert ['--help'] == ['-a', '--help']"
+     }
+    ]
+   },
+   {
+    "sha": "884af5c20fdc95c9c7352df35c37273391464fb9",
+    "date": "2025-05-20",
+    "title": "Fix flag value set when is_flag=True and type is provided (#2930)",
+    "verdict": "valid",
+    "seconds": 3.5,
+    "changed": {
+     "tests": [
+      "tests/test_options.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/core.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 139,
+     "valid": 5
+    },
+    "evidence": [
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts0-False-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts1-True-True]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'False\\n' == 'True\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts2-False-True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts3-True-False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'True\\n' == 'False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts4-False-False]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts5-True-True]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'False\\n' == 'True\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts6-False-True]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts7-True-False]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert 'True\\n' == 'False\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts8-False-]",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_options.py::test_flag_value_is_correctly_set[opts9-True-True]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '\\n' == 'True\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_non_flag_with_non_negatable_default",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     }
+    ]
+   },
+   {
+    "sha": "af73ce4793bf38edf11a16e959ef0d8a0dbf6c1f",
+    "date": "2025-05-11",
+    "title": "Fix compatibility with pyright 1.1.394 (#2855)",
+    "verdict": "no_tests",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "src/click/_winconsole.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "f84395c517c3c3c9e793f7988fd3f954da293ec6",
+    "date": "2025-04-12",
+    "title": "Minimal fix to CI (#2884)",
+    "verdict": "no_code_change",
+    "seconds": 0.2,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      ".github/workflows/pre-commit.yaml",
+      ".github/workflows/tests.yaml",
+      ".pre-commit-config.yaml",
+      "src/click/core.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "fde47b4b4f978f179b9dff34583cb2b99021f482",
+    "date": "2024-11-09",
+    "title": "Fix issues previously type ignored.",
+    "verdict": "no_tests",
+    "seconds": 0.1,
+    "changed": {
+     "tests": [],
+     "test_support": [],
+     "source": [
+      "src/click/_compat.py",
+      "src/click/_termui_impl.py"
+     ]
+    },
+    "rows": {},
+    "evidence": []
+   },
+   {
+    "sha": "c326df95e9e3da0425360e030413f6a3ee25fdee",
+    "date": "2024-11-03",
+    "title": "Fix closing of callbacks on CLI exit (#2680)",
+    "verdict": "valid",
+    "seconds": 2.6,
+    "changed": {
+     "tests": [
+      "tests/test_context.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "docs/advanced.rst",
+      "src/click/core.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 24,
+     "valid": 3
+    },
+    "evidence": [
+     {
+      "id": "tests/test_context.py::test_close_before_exit",
+      "before": "PASSED",
+      "after": "PASSED",
+      "verdict": "no_signal"
+     },
+     {
+      "id": "tests/test_context.py::test_multiple_eager_callbacks[eagerness_precedence]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert [] == ['ExitingOption']"
+     },
+     {
+      "id": "tests/test_context.py::test_multiple_eager_callbacks[natural_order]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert [] == ['ExitingOpti...xitingOption']"
+     },
+     {
+      "id": "tests/test_context.py::test_no_state_leaks",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "assert [] == [True]"
+     }
+    ]
+   },
+   {
+    "sha": "1a4d8c1bb1e8f8e214ede7223bd2c05dc2ce006a",
+    "date": "2024-11-02",
+    "title": "Fix metavar for Choice options when show_choices=False (#2365)",
+    "verdict": "valid",
+    "seconds": 3.1,
+    "changed": {
+     "tests": [
+      "tests/test_options.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "src/click/types.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 113,
+     "valid": 5
+    },
+    "evidence": [
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[bool choices]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[True|False]' in ''"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[float choices]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[1.0|2.0]' in ''"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[int choices]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[1|2]' in ''"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[text choices]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[TEXT]' in 'Usage: cli-without-choices [OPTIONS]\\n\\nOptions:\\n  -g [foo|bar]\\n  --help        Show this message and exit.\\n'"
+     },
+     {
+      "id": "tests/test_options.py::test_usage_show_choices[text/int choices]",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AssertionError: assert '[foo|1]' in ''"
+     }
+    ]
+   },
+   {
+    "sha": "d251cb0abc9b0dbda2402d4d831c18718cfb51bf",
+    "date": "2022-03-19",
+    "title": "fix ParamType.to_info_dict() with no name",
+    "verdict": "valid",
+    "seconds": 2.4,
+    "changed": {
+     "tests": [
+      "tests/test_info_dict.py"
+     ],
+     "test_support": [],
+     "source": [
+      "CHANGES.rst",
+      "docs/shell-completion.rst",
+      "src/click/types.py"
+     ]
+    },
+    "rows": {
+     "no_signal": 21,
+     "valid": 1
+    },
+    "evidence": [
+     {
+      "id": "tests/test_info_dict.py::test_paramtype_no_name",
+      "before": "FAILED",
+      "after": "PASSED",
+      "verdict": "valid",
+      "reason": "AttributeError: 'TestType' object has no attribute 'name'"
+     }
+    ]
+   }
+  ]
+ }
+]
