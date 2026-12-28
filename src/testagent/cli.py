@@ -2,12 +2,16 @@
 
     testagent demo                      # the bundled toy issue, local sandbox, your LLM server
     testagent serve --port 8000         # HTTP API
+    testagent prioritize ...            # rank a first batch of existing tests for a change
+    testagent gate --base A --head B    # does the change come with a fail-to-pass test?
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import sys
+import tempfile
 from pathlib import Path
 
 
@@ -39,7 +43,24 @@ def main(argv=None):
     p.add_argument("--budget", type=int, default=10)
     p.add_argument("--agent", action="store_true",
                    help="let the configured LLM review the first batch using source excerpts")
+    g = sub.add_parser("gate", help="check that a bug-fix change comes with a fail-to-pass test")
+    g.add_argument("--base", type=Path, required=True, help="checkout before the change")
+    where = g.add_mutually_exclusive_group(required=True)
+    where.add_argument("--head", type=Path, help="checkout with the change")
+    where.add_argument("--patch", type=Path, help="unified diff of the change, applied to a copy of --base")
+    g.add_argument("--issue", type=Path, help="issue or pull request text, used by --generate")
+    g.add_argument("--generate", action="store_true",
+                   help="when no test is valid, let the configured LLM write one and gate it")
+    g.add_argument("--python", default=sys.executable, help="interpreter with the project's test dependencies")
+    g.add_argument("--pythonpath", action="append", default=[], metavar="DIR",
+                   help="import root inside the checkout (default: . and src if present)")
+    g.add_argument("--timeout", type=int, default=600)
+    g.add_argument("--markdown", type=Path, help="also write the comment text to this file")
+    g.add_argument("--lang", choices=["zh", "en"], default="zh")
+    g.add_argument("--enforce", action="store_true", help="exit 1 without a valid test or with a broken one")
     a = ap.parse_args(argv)
+    if a.cmd == "gate":
+        return _gate(a, g)
     if a.cmd == "prioritize":
         from .priority import prioritize, read_ids
 
@@ -81,6 +102,36 @@ def main(argv=None):
         import uvicorn
         from .service import create_app
         uvicorn.run(create_app(cfg, a.tasks), host=a.host, port=a.port)
+
+
+def _gate(a, parser):
+    from . import gate
+
+    if a.generate and not a.issue:
+        parser.error("--generate needs --issue")
+    with tempfile.TemporaryDirectory(prefix="testagent_head_") as tmp:
+        try:
+            head = a.head or gate.patched_copy(a.base, a.patch.read_text(), Path(tmp) / "head")
+            result = gate.check(a.base, head, python=a.python, timeout=a.timeout, pythonpath=a.pythonpath)
+            if a.generate and result["verdict"] in ("no_tests", "no_valid_test"):
+                from .config import load
+
+                cfg = load(a.config, a.set)
+                cfg.sandbox.timeout = a.timeout
+                try:
+                    result["generated"] = gate.fill(a.base, head, a.issue.read_text(), cfg, python=a.python,
+                                                    pythonpath=a.pythonpath)
+                except Exception as exc:                 # noqa: BLE001 -- the check above still stands
+                    # A model outage must not hide the verdict. Never echo request or response bodies.
+                    result["generated"] = {"status": "error", "files": {}, "patch": "", "tests": [],
+                                           "agent": {"stop_reason": type(exc).__name__}}
+        except (OSError, ValueError, RuntimeError) as exc:
+            parser.error(str(exc))
+    if a.markdown:
+        a.markdown.write_text(gate.render(result, a.lang), encoding="utf-8")
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    if a.enforce and result["verdict"] in gate.BLOCKING:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

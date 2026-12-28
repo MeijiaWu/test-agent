@@ -38,19 +38,19 @@ _SUMMARY = re.compile(r"^=+[ \t]+short test summary info[ \t]+=+[ \t]*\r?$", re.
 _COLOR = re.compile(r"\x1b\[[0-9;]*m")
 
 
-def parse_pytest(log: str) -> dict[str, str]:
-    """``pytest -rA`` short summary lines: ``PASSED path::test`` / ``FAILED path::test - msg``."""
+def summary_lines(log: str):
+    """``(status, test id, message)`` for each line of the last ``pytest -rA`` short summary:
+    ``PASSED path::test`` / ``FAILED path::test - msg``."""
     # pytester can print complete inner summaries in the failure report.
     # One sandbox call represents one invocation. Only its last summary counts.
     log = _COLOR.sub("", log)
     start = 0
     for header in _SUMMARY.finditer(log):
         start = header.end()
-    out = {}
     for line in log[start:].splitlines():
         for st in STATUSES:
             if line.startswith(st + " "):
-                value = line[len(st) + 1:].strip()
+                value, message = line[len(st) + 1:].strip(), ""
                 # A parameter ID can contain both " - " and "::".
                 depth = 0
                 for i, char in enumerate(value):
@@ -59,10 +59,17 @@ def parse_pytest(log: str) -> dict[str, str]:
                     elif char == "]":
                         depth = max(depth - 1, 0)
                     elif not depth and value.startswith(" - ", i):
-                        value = value[:i]
+                        value, message = value[:i], value[i + 3:].strip()
                         break
                 if value:
-                    out[value] = st if value not in out else "DUPLICATE"
+                    yield st, value, message
+
+
+def parse_pytest(log: str) -> dict[str, str]:
+    """Test id -> status from the ``pytest -rA`` short summary. A repeated id is ``DUPLICATE``."""
+    out = {}
+    for st, value, _ in summary_lines(log):
+        out[value] = st if value not in out else "DUPLICATE"
     return out
 
 
@@ -126,11 +133,12 @@ class LocalSandbox(Sandbox):
     name = "local"
 
     def __init__(self, repo_dir: str | Path, python: str = sys.executable, timeout: int = 120,
-                 reruns: int = 1, pre_patch: str | None = None):
+                 reruns: int = 1, pre_patch: str | None = None, pythonpath: tuple[str, ...] = (".",)):
         super().__init__(timeout, reruns)
         self.repo_dir = Path(repo_dir).resolve()
         self.python = python
         self.pre_patch = pre_patch
+        self.pythonpath = pythonpath      # import roots inside the copy, e.g. (".", "src")
 
     def exists(self, relpath: str) -> bool:
         return (self.repo_dir / relpath).exists()
@@ -148,7 +156,8 @@ class LocalSandbox(Sandbox):
                 (work / rel).parent.mkdir(parents=True, exist_ok=True)
                 (work / rel).write_text(content)
             cmd = [self.python, "-m", "pytest", "-rA", "--tb=long", "-p", "no:cacheprovider", *files]
-            env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": str(work)}
+            env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1",
+                   "PYTHONPATH": os.pathsep.join(str(work / p) for p in self.pythonpath)}
             try:
                 p = subprocess.run(cmd, cwd=work, capture_output=True, text=True,
                                    timeout=self.timeout, env=env)

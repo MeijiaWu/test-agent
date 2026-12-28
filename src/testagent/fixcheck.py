@@ -138,7 +138,8 @@ def apply_edits(repo_root: Path, edits) -> dict[str, str]:
 def diff(repo_root: Path, new: dict[str, str]) -> str:
     chunks = []
     for path, text in new.items():
-        old = (Path(repo_root) / path).read_text(errors="replace")
+        f = Path(repo_root) / path
+        old = f.read_text(errors="replace") if f.is_file() else ""      # a file the fix adds
         chunks += difflib.unified_diff(old.splitlines(keepends=True), text.splitlines(keepends=True),
                                        f"a/{path}", f"b/{path}")
     return "".join(chunks)

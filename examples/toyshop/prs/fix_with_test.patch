@@ -1,0 +1,25 @@
+diff --git a/shop/paginate.py b/shop/paginate.py
+index 2148944..6bcaf27 100644
+--- a/shop/paginate.py
++++ b/shop/paginate.py
+@@ -13,7 +13,7 @@ def paginate(items, page=1, limit=None):
+     if page < 1:
+         raise ValueError("page must be >= 1")
+     if limit is None:
+-        limit = 50
++        limit = DEFAULT_LIMIT
+     limit = min(limit, MAX_LIMIT)
+     start = (page - 1) * limit
+     return items[start:start + limit]
+diff --git a/tests/test_paginate.py b/tests/test_paginate.py
+index 8413b31..4bb92cc 100644
+--- a/tests/test_paginate.py
++++ b/tests/test_paginate.py
+@@ -7,3 +7,7 @@ def test_second_page():
+ 
+ def test_page_count():
+     assert page_count(25, limit=10) == 3
++
++
++def test_default_limit_is_ten():
++    assert len(paginate(list(range(100)))) == 10

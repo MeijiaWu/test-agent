@@ -100,8 +100,12 @@ class TestAgent:
 
     def __init__(self, llm: BaseLLM, sandbox: Sandbox, index: RepoIndex | None,
                  cfg: AgentConfig | None = None, tracer: Tracer | None = None,
-                 repo_root: str | Path | None = None):
+                 repo_root: str | Path | None = None, known_fix: dict[str, str] | None = None):
         self.llm, self.sandbox, self.index = llm, sandbox, index
+        # When the fix is already known (a change under review), it replaces the candidate fix:
+        # edited source files, path -> new content. The model is not shown the fix, only the
+        # output of test runs with it.
+        self.known_fix = known_fix
         # read-only copy of the repository at the base commit (candidate fixes are computed on it)
         self.repo_root = Path(repo_root) if repo_root else (index.root if index else None)
         self.cfg = cfg or AgentConfig()
@@ -375,6 +379,12 @@ class TestAgent:
     def _candidate_fix(self, s: State, files: dict):
         """Get a candidate fix (written without seeing the tests) and run ``files`` with it.
         Returns (fix_state, overlay or None, ExecResult or None)."""
+        if self.known_fix is not None:
+            r = self.sandbox.run_tests(files, overlay=self.known_fix)
+            self.tracer.emit("exec", command=r.command, exit_code=r.exit_code, statuses=r.statuses,
+                             consistent=r.consistent, seconds=0, purpose="known fix")
+            return ({"status": "ok", "error": "", "source": "known",
+                     "diff": diff(self.repo_root, self.known_fix)}, self.known_fix, r)
         fix = dict(s.get("fix") or {})
         if fix.get("status") in ("unapplied", "broken"):       # tried before; do not spend more calls
             return fix, None, None
@@ -477,8 +487,10 @@ class TestAgent:
                 else:
                     why = "the pruned file did not behave as expected with and without the fix"
             elif check == "refuted":
+                origin = ("The actual fix under review" if self.known_fix is not None else
+                          "A candidate fix written from the issue alone (it never saw your test)")
                 out["feedback"] = (
-                    "[not fail-to-pass] A candidate fix written from the issue alone (it never saw your test) "
+                    f"[not fail-to-pass] {origin} "
                     "makes the code behave as the issue asks, yet your test still fails with it:\n"
                     f"{r.output[-2500:]}\n"
                     "So the test probably asserts something the issue does not specify, or exercises a "
@@ -502,7 +514,8 @@ class TestAgent:
                 requirements=_reqs(s), path=path, code=code, output=s["exec"]["output"][-4000:],
                 locations=", ".join(s.get("locations", [])) or "none"), BugReport)
             out["report"] = rep.model_dump()
-            if chosen.get("fix_check") == "confirmed" and (s.get("fix") or {}).get("diff"):
+            if (chosen.get("fix_check") == "confirmed" and (s.get("fix") or {}).get("diff")
+                    and self.known_fix is None):
                 out["report"]["candidate_fix"] = s["fix"]["diff"]
         return out
 
