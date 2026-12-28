@@ -13,7 +13,7 @@ same model file started with the same flags gives the same or nearly the same
 answer.
 
 ``--scan DIR`` tries every .gguf file found under DIR (``--name`` keeps the ones
-whose file name contains a word). ``--profiles`` tries profiles of
+whose path contains a word, so a folder name counts too). ``--profiles`` tries profiles of
 configs/models.yaml; without either, all profiles of that file are tried. The
 server path, flags and the ``before`` / ``after`` commands come from that file.
 The last lines print what to put there to make the best match the default.
@@ -46,7 +46,9 @@ def model_files(folders, word: str | None, min_bytes: int) -> dict[str, Path]:
             name = path.name.lower()
             if not path.is_file() or "mmproj" in name or re.search(r"-0*[2-9]\d*-of-\d+\.gguf$", name):
                 continue
-            if (word and word.lower() not in name) or path.stat().st_size < min_bytes:
+            # the whole path: a model is often named after its quantization and kept in a folder
+            # named after the model, e.g. qwen-quant/models/Q4_K_M.gguf
+            if (word and word.lower() not in str(path).lower()) or path.stat().st_size < min_bytes:
                 continue
             real = path.resolve()
             if real not in found.values():
@@ -62,7 +64,7 @@ def main(argv=None):
     ap.add_argument("--reference", required=True, help="run name under runs/, or a run directory")
     ap.add_argument("--profiles", nargs="+", default=None, help="profiles of --models (default: all of them)")
     ap.add_argument("--scan", nargs="+", default=None, metavar="DIR", help="try the .gguf files under these folders")
-    ap.add_argument("--name", default=None, help="with --scan: only files whose name contains this word")
+    ap.add_argument("--name", default=None, help="with --scan: only files whose path contains this word")
     ap.add_argument("--min-gb", type=float, default=1.0, help="with --scan: skip smaller files")
     ap.add_argument("--models", default=str(ROOT / "configs" / "models.yaml"))
     ap.add_argument("--tasks", default="data/swt_lite.jsonl")

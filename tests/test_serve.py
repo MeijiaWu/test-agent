@@ -176,6 +176,19 @@ def test_match_model_finds_the_profile_that_reproduces_a_run(rig, tmp_path):
     assert json.loads(lines[4])["model"]["path"] == str(Path(tmp_path / "b.gguf"))
 
 
+def test_the_scan_filter_looks_at_the_whole_path(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "bench"))
+    import match_model
+    wanted = tmp_path / "qwen38-quant" / "work" / "models" / "Q4_K_M.gguf"
+    other = tmp_path / "llama3" / "Q4_K_M.gguf"
+    for path in (wanted, other):
+        path.parent.mkdir(parents=True)
+        path.write_text("x")
+    assert match_model.model_files([tmp_path], "Qwen", 0) == {"Q4_K_M": wanted.resolve()}
+    assert sorted(match_model.model_files([tmp_path], None, 0).values()) == sorted([other.resolve(), wanted.resolve()])
+    assert match_model.model_files([tmp_path], None, 2 ** 30) == {}            # too small to be a model
+
+
 def test_match_model_can_scan_a_folder_for_model_files(rig, tmp_path):
     path, _, marks = rig
     (tmp_path / "mmproj-b.gguf").write_text(OTHER)                     # a projector, not a model
