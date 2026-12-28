@@ -14,8 +14,10 @@ the new code -- and every test ID lands in one cell:
 revision (tests, conftest, test data): the question is what the new tests say
 about the old implementation. Everything else is ``unverified``: a timeout, an
 outcome that changes between runs, a skipped test, a file that cannot even be
-collected on the old code because it imports a name the change adds. An
-unverified result never counts as evidence.
+collected on the old code because it imports a name the change adds, an exit
+code that disagrees with the per-test results. An unverified result never
+counts as evidence. A change that edits no executable code (documentation,
+comments, docstrings, type stubs) is ``no_code_change`` and runs nothing.
 
 Only when no test is valid may one be generated (``fill``). The existing agent
 writes it from the issue text; the change under review replaces the
@@ -40,7 +42,7 @@ from pathlib import Path
 
 from .patch import new_files_patch
 from .rag import is_test_path
-from .sandbox import LocalSandbox, summary_lines
+from .sandbox import SUBFAILED, LocalSandbox, summary_lines
 from .schemas import ExecResult
 from .triage import COLLECTION
 
@@ -49,8 +51,11 @@ _SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".tox", ".
 _FUNC = (ast.FunctionDef, ast.AsyncFunctionDef)
 _RAN = {"PASSED", "FAILED", "ERROR"}
 _BAD = {"FAILED", "ERROR"}
-# The old code lacks a name the test uses. It fails, but it does not show the bug.
-_MISSING = re.compile(r"(ImportError|ModuleNotFoundError|AttributeError|NameError)\b")
+# The old code lacks a name the test uses. If the change adds that name, the test fails on the
+# old code without showing the bug. An AttributeError raised by the bug itself is evidence.
+_MISSING = re.compile(r"has no attribute '(\w+)'|name '(\w+)' is not defined|cannot import name '(\w+)'"
+                      r"|No module named '[\w.]*?(\w+)'|unexpected keyword argument '(\w+)'")
+_PROSE = (".md", ".rst", ".txt", ".pyi")
 # Verdicts for the whole change, and which of them fail ``--enforce``.
 BLOCKING = {"no_tests", "no_valid_test", "still_failing", "regression"}
 
@@ -86,6 +91,58 @@ def _tests(text: str) -> dict[str, str] | None:
         return None
 
 
+def _code(text: str) -> str | None:
+    """The module without docstrings (comments and layout are not in the AST)."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return None
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, *_FUNC)) and node.body:
+            first = node.body[0]
+            value = first.value if isinstance(first, ast.Expr) else None
+            if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                node.body = node.body[1:] or [ast.Pass()]
+    return ast.dump(tree)
+
+
+def _prose(path: str) -> bool:
+    """Documentation, type stubs and tooling configuration (``.github``, dotfiles): nothing a
+    test could observe at run time."""
+    top = path.split("/")[0]
+    return path.endswith(_PROSE) or top in ("docs", "doc") or top.startswith(".")
+
+
+def _names(text: str) -> set[str]:
+    """Identifiers a module defines or mentions."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return set()
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            found.add(node.id)
+        elif isinstance(node, ast.Attribute):
+            found.add(node.attr)
+        elif isinstance(node, (ast.ClassDef, *_FUNC)):
+            found.add(node.name)
+        elif isinstance(node, (ast.arg, ast.keyword)) and node.arg:
+            found.add(node.arg)
+        elif isinstance(node, ast.alias):
+            found.add((node.asname or node.name).split(".")[-1])
+    return found
+
+
+def _same_code(base: Path, head: Path, path: str) -> bool:
+    if _prose(path):
+        return True
+    if not path.endswith(".py") or not (base / path).is_file() or not (head / path).is_file():
+        return False
+    old, new = _code(_read(base / path)), _code(_read(head / path))
+    return old is not None and old == new
+
+
 def plan(base: Path, head: Path) -> dict:
     """Split a change into test files to run, other test-side files and source files."""
     old, new = _files(base), _files(head)
@@ -103,9 +160,18 @@ def plan(base: Path, head: Path) -> dict:
         before = (_tests(_read(base / path)) or {}) if path in old else {}
         run.append(path)                        # a file that does not parse is left to pytest to report
         edited[path] = sorted(name for name, dump in (tests or {}).items() if before.get(name) != dump)
-    return {"run": run, "edited": edited, "support": support,
+    removed_source = [p for p in deleted if not is_test_path(p)]
+    added = set()                               # names that exist only after the change
+    for path in source:
+        if path.endswith(".py"):
+            added |= _names(_read(head / path)) - (_names(_read(base / path)) if path in old else set())
+            if path not in old:
+                added.add(Path(path).stem)
+    return {"run": run, "edited": edited, "support": support, "added_names": sorted(added),
             "removed_support": [p for p in deleted if is_test_path(p)],
-            "source": source, "removed_source": [p for p in deleted if not is_test_path(p)]}
+            "source": source, "removed_source": removed_source,
+            # False: only documentation, comments, docstrings or type stubs changed outside the tests
+            "code": not all(_same_code(base, head, p) for p in source + removed_source)}
 
 
 def patched_copy(base, patch: str, dest: Path) -> Path:
@@ -140,8 +206,9 @@ def _roots(tree: Path, pythonpath) -> tuple[str, ...]:
 
 def _runner(python, timeout, reruns, pythonpath):
     def run(tree: Path, path: str, content: str) -> ExecResult:
+        # a wide report keeps the failure messages of the summary whole
         return LocalSandbox(tree, python=python, timeout=timeout, reruns=reruns,
-                            pythonpath=_roots(tree, pythonpath)).run_tests({path: content})
+                            pythonpath=_roots(tree, pythonpath), columns=240).run_tests({path: content})
     return run
 
 
@@ -157,6 +224,9 @@ def _trouble(run: ExecResult) -> str | None:
     if not run.consistent:
         return "the outcome changed between runs (flaky)"
     if any("::" in key for key in run.statuses):
+        # A run this parser does not fully understand must not be read as "all passed".
+        if bool(run.exit_code) != any(status in _BAD for status in run.statuses.values()):
+            return f"exit code {run.exit_code} disagrees with the per-test results"
         return None
     # pytest names a module that failed to import without a message: take it from the traceback
     said = [msg for status, _, msg in summary_lines(run.output) if status == "ERROR" and msg]
@@ -166,10 +236,11 @@ def _trouble(run: ExecResult) -> str | None:
                                 else f"exit code {run.exit_code} and no per-test result")
 
 
-def judge(path: str, before: ExecResult, after: ExecResult, edited=()) -> list[dict]:
+def judge(path: str, before: ExecResult, after: ExecResult, edited=(), added=()) -> list[dict]:
     """One row per test ID of one test file. A single file-level row if a run is unusable.
 
-    ``edited`` holds the qualified names of the tests the change added or edited.
+    ``edited`` holds the qualified names of the tests the change added or edited, ``added``
+    the identifiers that exist in the source only after the change.
     Decisions use complete runner IDs: parameters are never merged.
     """
     for side, run in (("new", after), ("old", before)):
@@ -177,8 +248,11 @@ def judge(path: str, before: ExecResult, after: ExecResult, edited=()) -> list[d
         if why:
             return [dict(id=path, before=None, after=None, verdict="unverified", changed=True,
                          note=f"on the {side} code: {why}"[:300])]
-    said = [{key: msg for status, key, msg in summary_lines(run.output) if status in _BAD}
-            for run in (before, after)]
+    said = [{}, {}]                                # test id -> first failure message, per side
+    for messages, run in zip(said, (before, after)):
+        for status, key, msg in summary_lines(run.output):
+            if status in _BAD or status == SUBFAILED:
+                messages.setdefault(key, msg)
     rows = []
     for key in sorted(before.statuses.keys() | after.statuses.keys()):
         old, new = before.statuses.get(key), after.statuses.get(key)
@@ -191,9 +265,13 @@ def judge(path: str, before: ExecResult, after: ExecResult, edited=()) -> list[d
         elif old in _BAD:
             reason = said[0].get(key, "")
             row.update(verdict="valid", reason=reason[:300])
-            if old == "ERROR" or _MISSING.match(reason):
-                row.update(weak=True, note="fails on the old code in setup or for a missing name, "
-                                           "not on an assertion")
+            missing = next((name for found in _MISSING.finditer(reason) for name in found.groups()
+                            if name in added), None)
+            if missing:
+                row.update(weak=True, note=f"fails on the old code only because it uses a name the "
+                                           f"change adds: {missing}")
+            elif old == "ERROR":
+                row.update(weak=True, note="ends in a setup error on the old code, not in a failed assertion")
         else:
             row["verdict"] = "no_signal"
         rows.append(row)
@@ -232,14 +310,15 @@ def check(base, head, *, python: str = sys.executable, timeout: int = 600, rerun
     base, head = _dirs(base, head)
     change = plan(base, head)
     rows = []
-    if change["run"]:
+    if change["run"] and change["code"]:
         run = _runner(python, timeout, reruns, pythonpath)
         with tempfile.TemporaryDirectory(prefix="testagent_gate_") as tmp:
             old = _old_tree(base, head, change, Path(tmp) / "old")
             for path in change["run"]:
                 content = _read(head / path)
-                rows += judge(path, run(old, path, content), run(head, path, content), change["edited"][path])
-    return {"verdict": headline(rows, bool(change["run"])), "tests": rows,
+                rows += judge(path, run(old, path, content), run(head, path, content), change["edited"][path],
+                              change["added_names"])
+    return {"verdict": headline(rows, bool(change["run"])) if change["code"] else "no_code_change", "tests": rows,
             "changed": {"tests": change["run"],
                         "test_support": change["support"] + change["removed_support"],
                         "source": change["source"] + change["removed_source"]}}
@@ -275,7 +354,8 @@ def fill(base, head, issue: str, cfg, *, llm=None, tracer=None, python: str = sy
         files = state.get("final_files") or {}
         rows = []
         for path, content in files.items():
-            rows += judge(path, run(old, path, content), run(head, path, content), _tests(content) or {})
+            rows += judge(path, run(old, path, content), run(head, path, content), _tests(content) or {},
+                          change["added_names"])
     added = bool(rows) and all(r["verdict"] == "valid" and not r.get("weak") for r in rows)
     return {"status": "added" if added else "rejected" if files else "none",
             "files": files, "patch": new_files_patch(files) if added else "", "tests": rows,
@@ -289,9 +369,10 @@ _TEXT = {
         "title": "TestAgent · 回归测试检查",
         "head": ("测试", "修复前", "修复后", "结论"),
         "valid": "✅ 有效：至少一条测试在修复前失败、修复后通过。",
-        "weak": "⚠️ 证据偏弱：修复前的失败来自缺少符号或夹具报错，不是断言失败，请人工确认。",
+        "weak": "⚠️ 证据偏弱：修复前的失败只是因为测试用到了这次才新增的名字，或者是夹具报错，请人工确认。",
         "no_valid_test": "⚠️ 没有有效的回归测试：改动的测试在修复前就能通过，没测到这次修改。",
         "no_tests": "⚠️ 没有回归测试：这次改动没有新增或修改测试。",
+        "no_code_change": "➖ 不适用：改动只涉及文档、注释、文档字符串或类型标注，没有可执行代码的变化。",
         "regression": "❌ 改动弄坏了测试：有测试在修复前通过、修复后失败。",
         "still_failing": "❌ 新测试在修复后仍然失败：测试写错了，或者问题没修好。",
         "unverified": "❔ 无法判定：运行不完整、不稳定，或测试在旧代码上无法收集。",
@@ -307,10 +388,11 @@ _TEXT = {
         "title": "TestAgent · regression test check",
         "head": ("Test", "Before", "After", "Verdict"),
         "valid": "✅ Valid: at least one test fails before the change and passes after it.",
-        "weak": "⚠️ Weak evidence: the failure before the change is a missing name or a setup error, "
-                "not an assertion. Please confirm by hand.",
+        "weak": "⚠️ Weak evidence: the test fails before the change only because it uses a name the "
+                "change adds, or in setup. Please confirm by hand.",
         "no_valid_test": "⚠️ No valid regression test: the changed tests already pass before the change.",
         "no_tests": "⚠️ No regression test: the change adds or edits no test.",
+        "no_code_change": "➖ Not applicable: only documentation, comments, docstrings or type stubs changed.",
         "regression": "❌ The change broke a test: it passed before and fails after.",
         "still_failing": "❌ A new test still fails after the change: wrong test, or the bug is not fixed.",
         "unverified": "❔ Undetermined: an incomplete or unstable run, or tests that cannot be collected "
@@ -326,7 +408,7 @@ _TEXT = {
 }
 
 
-def _code(text, limit: int = 160) -> str:
+def _inline(text, limit: int = 160) -> str:
     """Test IDs and messages come from the change under review: keep them inert in Markdown."""
     text = " ".join(str(text).split()).replace("`", "'").replace("|", "\\|")
     return "`" + (text if len(text) <= limit else text[:limit] + "…") + "`"
@@ -343,11 +425,11 @@ def render(result: dict, lang: str = "zh") -> str:
         for r in shown:
             label = t["row"]["weak" if r.get("weak") else "old_failure"
                              if r["verdict"] == "still_failing" and not r["changed"] else r["verdict"]]
-            out.append(f"| {_code(r['id'])} | {r['before'] or '—'} | {r['after'] or '—'} | {label} |")
+            out.append(f"| {_inline(r['id'])} | {r['before'] or '—'} | {r['after'] or '—'} | {label} |")
         notes = [(r["id"], " · ".join(x for x in (r.get("reason"), r.get("note")) if x)) for r in shown]
         notes = [(test, text) for test, text in notes if text]
         if notes:
-            out += ["", f"{t['why']}", ""] + [f"- {_code(test)}: {_code(text, 300)}" for test, text in notes]
+            out += ["", f"{t['why']}", ""] + [f"- {_inline(test)}: {_inline(text, 300)}" for test, text in notes]
     if rest:
         out += ["", t["rest"].format(n=rest)]
     made = result.get("generated")
@@ -355,5 +437,5 @@ def render(result: dict, lang: str = "zh") -> str:
         out += ["", f"**{t['added']}**", "", "````diff", made["patch"].rstrip("\n"), "````"]
     elif made:
         why = made["agent"].get("stop_reason") or made["status"]
-        out += ["", t["rejected"].format(why=_code(why, 200))]
+        out += ["", t["rejected"].format(why=_inline(why, 200))]
     return "\n".join(out) + "\n"

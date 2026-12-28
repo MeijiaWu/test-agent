@@ -10,6 +10,7 @@ from testagent import gate
 from testagent.cli import main
 from testagent.config import Config
 from testagent.llm import ScriptedLLM
+from testagent.sandbox import parse_pytest, summary_lines
 from testagent.schemas import ExecResult
 
 BASE = TOY / "repo"
@@ -94,6 +95,31 @@ def test_breaking_an_untouched_test_is_a_regression(tmp_path):
     assert result["verdict"] == "regression"
 
 
+def test_a_failing_unittest_subtest_fails_its_test(tmp_path):
+    # pytest 9 prints the test as PASSED and each failed subtest on a line of its own
+    cases = ("import unittest\n\n\nclass DefaultLimit(unittest.TestCase):\n    def test_default_limit(self):\n"
+             "        for size in (60, 100):\n            with self.subTest(size=size):\n"
+             "                self.assertEqual(len(paginate(list(range(size)))), 10)\n")
+    result = gate.check(BASE, change(tmp_path, cases))
+    row = by_name(result)["DefaultLimit::test_default_limit"]
+    assert (row["before"], row["after"], row["verdict"]) == ("FAILED", "PASSED", "valid")
+    assert row["reason"] and result["verdict"] == "valid"      # the wording depends on the pytest version
+
+
+def test_subtest_lines_of_the_summary():
+    log = ("=========================== short test summary info ============================\n"
+           "PASSED test_sub.py::T::test_mixed\n"
+           "PASSED test_sub.py::T::test_other\n"
+           "FAILED test_sub.py::T::test_plain - AssertionError: outer\n"
+           "SUBFAILED(i=2, note='a (b) c') test_sub.py::T::test_mixed - AssertionError: 2 == 2\n"
+           "SUBFAILED(k='x') test_sub.py::T::test_plain\n"
+           "========================= 3 failed, 3 passed in 0.03s ==========================\n")
+    assert parse_pytest(log) == {"test_sub.py::T::test_mixed": "FAILED", "test_sub.py::T::test_other": "PASSED",
+                                 "test_sub.py::T::test_plain": "FAILED"}
+    assert ("SUBFAILED", "test_sub.py::T::test_mixed", "subtest (i=2, note='a (b) c'): AssertionError: 2 == 2") \
+        in list(summary_lines(log))
+
+
 # ------------------------------------------------ failing is not always evidence
 def test_a_file_that_cannot_be_collected_on_the_old_code_is_not_evidence(tmp_path):
     # the module imports a name that only the change adds: it "fails" before for the wrong reason
@@ -152,6 +178,15 @@ def test_an_unusable_run_gives_no_verdict_for_the_file(before, after, note):
     assert gate.headline([row], True) == "unverified"
 
 
+def test_an_exit_code_that_contradicts_the_results_gives_no_verdict():
+    # every parsed test passed, yet pytest reported a failure: the run was not understood
+    [row] = gate.judge("tests/test_api.py", run({A: "PASSED"}, exit_code=1), run({A: "PASSED"}))
+    assert row["verdict"] == "unverified"
+    assert row["note"] == "on the old code: exit code 1 disagrees with the per-test results"
+    [row] = gate.judge("tests/test_api.py", run({A: "FAILED"}), run({A: "FAILED"}, exit_code=0))
+    assert row["note"].startswith("on the new code: exit code 0 disagrees")
+
+
 def test_skipped_and_one_sided_ids_are_not_judged():
     rows = gate.judge("tests/test_api.py", run({A: "FAILED", B: "SKIPPED"}), run({A: "PASSED", B: "PASSED"}),
                       {"TestA::test_x"})
@@ -170,10 +205,38 @@ def test_a_failure_that_was_there_before_does_not_block_an_untouched_test():
     assert gate.headline(rows, True) == "valid"
 
 
+def test_an_attribute_error_raised_by_the_bug_itself_is_evidence():
+    # found on click d251cb0: the bug was an AttributeError for an attribute that already existed
+    summary = ("=========== short test summary info ===========\n"
+               "FAILED {} - AttributeError: 'T' object has no attribute 'name'\n").format(A)
+    [row] = gate.judge("tests/test_api.py", run({A: "FAILED"}, output=summary), run({A: "PASSED"}))
+    assert row["verdict"] == "valid" and "weak" not in row
+    [row] = gate.judge("tests/test_api.py", run({A: "FAILED"}, output=summary), run({A: "PASSED"}), added=["name"])
+    assert row["weak"] and row["note"].endswith("a name the change adds: name")
+
+
 def test_a_setup_error_before_the_change_is_weak():
     summary = "=========== short test summary info ===========\nERROR {} - fixture 'db' not found\n".format(A)
     [row] = gate.judge("tests/test_api.py", run({A: "ERROR"}, output=summary), run({A: "PASSED"}))
     assert row["verdict"] == "valid" and row["weak"] and row["reason"] == "fixture 'db' not found"
+
+
+# ------------------------------------------------- nothing to demonstrate
+def test_a_change_without_executable_code_needs_no_regression_test(tmp_path):
+    source = (BASE / "shop" / "paginate.py").read_text()
+    reworded = "# reworded comment\n" + source.replace("starts at 1", "starts at one")
+    assert "starts at one" in reworded
+    head = change(tmp_path, "def test_extra():\n    assert paginate([1]) == [1]\n", fix=("limit = 50", "limit = 50"),
+                  files={"shop/paginate.py": reworded, "README.md": "docs\n", "shop/paginate.pyi": "x: int\n"})
+    result = gate.check(BASE, head)
+    assert result["verdict"] == "no_code_change" and result["tests"] == []
+    assert "不适用" in gate.render(result) and "no_code_change" not in gate.BLOCKING
+
+
+def test_a_docstring_edit_next_to_a_code_edit_is_still_a_code_change(tmp_path):
+    source = (BASE / "shop" / "paginate.py").read_text().replace("starts at 1", "starts at one")
+    head = change(tmp_path, files={"shop/paginate.py": source.replace("limit = 50", "limit = DEFAULT_LIMIT")})
+    assert gate.check(BASE, head)["verdict"] == "no_tests"
 
 
 # --------------------------------------------------------- filling the gap

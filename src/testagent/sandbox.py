@@ -32,15 +32,42 @@ from .schemas import ExecResult
 
 TAIL_CHARS = 12_000
 STATUSES = ("PASSED", "FAILED", "ERROR", "SKIPPED", "XFAIL", "XPASS")
+SUBFAILED = "SUBFAILED"      # pytest 9: a failed unittest subtest, reported apart from its test
 
 
 _SUMMARY = re.compile(r"^=+[ \t]+short test summary info[ \t]+=+[ \t]*\r?$", re.M)
 _COLOR = re.compile(r"\x1b\[[0-9;]*m")
 
 
+def _id_and_message(value: str) -> tuple[str, str]:
+    """Split ``path::test[param] - msg``. A parameter ID can contain both " - " and "::"."""
+    depth = 0
+    for i, char in enumerate(value):
+        if char == "[":
+            depth += 1
+        elif char == "]":
+            depth = max(depth - 1, 0)
+        elif not depth and value.startswith(" - ", i):
+            return value[:i], value[i + 3:].strip()
+    return value, ""
+
+
+def _subtest(value: str) -> tuple[str, str] | None:
+    """Split ``(description) path::test - msg`` at the parenthesis that closes the description."""
+    depth = 0
+    for i, char in enumerate(value):
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth <= 0 and value.startswith(" ", i + 1):
+                return value[1:i], value[i + 2:].strip()
+    return None
+
+
 def summary_lines(log: str):
     """``(status, test id, message)`` for each line of the last ``pytest -rA`` short summary:
-    ``PASSED path::test`` / ``FAILED path::test - msg``."""
+    ``PASSED path::test`` / ``FAILED path::test - msg`` / ``SUBFAILED(desc) path::test - msg``."""
     # pytester can print complete inner summaries in the failure report.
     # One sandbox call represents one invocation. Only its last summary counts.
     log = _COLOR.sub("", log)
@@ -48,28 +75,35 @@ def summary_lines(log: str):
     for header in _SUMMARY.finditer(log):
         start = header.end()
     for line in log[start:].splitlines():
+        if line.startswith(SUBFAILED + "("):
+            found = _subtest(line[len(SUBFAILED):])
+            if found:
+                value, message = _id_and_message(found[1])
+                if value:
+                    yield SUBFAILED, value, f"subtest ({found[0]})" + (f": {message}" if message else "")
+            continue
         for st in STATUSES:
             if line.startswith(st + " "):
-                value, message = line[len(st) + 1:].strip(), ""
-                # A parameter ID can contain both " - " and "::".
-                depth = 0
-                for i, char in enumerate(value):
-                    if char == "[":
-                        depth += 1
-                    elif char == "]":
-                        depth = max(depth - 1, 0)
-                    elif not depth and value.startswith(" - ", i):
-                        value, message = value[:i], value[i + 3:].strip()
-                        break
+                value, message = _id_and_message(line[len(st) + 1:].strip())
                 if value:
                     yield st, value, message
 
 
 def parse_pytest(log: str) -> dict[str, str]:
-    """Test id -> status from the ``pytest -rA`` short summary. A repeated id is ``DUPLICATE``."""
-    out = {}
+    """Test id -> status from the ``pytest -rA`` short summary. A repeated id is ``DUPLICATE``.
+
+    pytest 9 reports a failing ``unittest`` subtest on a line of its own and still prints the
+    test as PASSED. A test with a failed subtest is FAILED here.
+    """
+    out, subtests = {}, set()
     for st, value, _ in summary_lines(log):
-        out[value] = st if value not in out else "DUPLICATE"
+        if st == SUBFAILED:
+            subtests.add(value)
+        else:
+            out[value] = st if value not in out else "DUPLICATE"
+    for value in subtests:
+        if out.get(value, "PASSED") == "PASSED":
+            out[value] = "FAILED"
     return out
 
 
@@ -133,12 +167,14 @@ class LocalSandbox(Sandbox):
     name = "local"
 
     def __init__(self, repo_dir: str | Path, python: str = sys.executable, timeout: int = 120,
-                 reruns: int = 1, pre_patch: str | None = None, pythonpath: tuple[str, ...] = (".",)):
+                 reruns: int = 1, pre_patch: str | None = None, pythonpath: tuple[str, ...] = (".",),
+                 columns: int | None = None):
         super().__init__(timeout, reruns)
         self.repo_dir = Path(repo_dir).resolve()
         self.python = python
         self.pre_patch = pre_patch
         self.pythonpath = pythonpath      # import roots inside the copy, e.g. (".", "src")
+        self.columns = columns            # report width: pytest cuts summary messages to fit it
 
     def exists(self, relpath: str) -> bool:
         return (self.repo_dir / relpath).exists()
@@ -158,6 +194,8 @@ class LocalSandbox(Sandbox):
             cmd = [self.python, "-m", "pytest", "-rA", "--tb=long", "-p", "no:cacheprovider", *files]
             env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1",
                    "PYTHONPATH": os.pathsep.join(str(work / p) for p in self.pythonpath)}
+            if self.columns:
+                env["COLUMNS"] = str(self.columns)
             try:
                 p = subprocess.run(cmd, cwd=work, capture_output=True, text=True,
                                    timeout=self.timeout, env=env)
