@@ -1,6 +1,6 @@
 # testagent — an LLM agent for the testing lifecycle
 
-[v3 选测 Agent 与实验记录](docs/priority-v3.md) · [v2 改动与复现](docs/priority-v2.md) · [v2 replay data](bench/priority_v2.json) · [Scoring script](bench/score_priority_v2.py)
+[回归测试门禁](docs/regression-gate.md) · [v3 选测 Agent 与实验记录](docs/priority-v3.md) · [v2 改动与复现](docs/priority-v2.md) · [v2 replay data](bench/priority_v2.json) · [Scoring script](bench/score_priority_v2.py)
 
 Given a bug report and a repository, the agent reviews the report, retrieves
 the relevant code, designs and reviews test cases, chooses test data, writes
@@ -48,9 +48,10 @@ src/testagent/
   oneshot.py    zero-shot baseline (same context, one call)
   runner.py     one task end to end; withholds gold fields from the agent
   fixcheck.py   candidate fix: search/replace edits, overlay run, confirmed / refuted / unverified
+  gate.py       regression-test gate for a bug-fix change: run its tests before and after, no model
   tracing.py    JSONL event log: nodes, LLM calls (tokens, latency, retries), test runs
   service.py    FastAPI: start runs, fetch results, stream events (SSE)
-  cli.py        `testagent demo`, `testagent serve`
+  cli.py        `testagent demo`, `testagent serve`, `testagent prioritize`, `testagent gate`
 bench/          prepare (dataset + dev/test split), build_images, run, evaluate (official harness), report
 examples/toyshop/  a small repository with a seeded bug, its issue text and the fix
 tests/          42 tests (see "What is tested")
@@ -172,6 +173,36 @@ The SWT-bench adapter was checked against the harness source (test commands,
 setup commands, parsers, image keys). **Not exercised here:** real Docker runs
 of SWT-bench images and real model quality — that is what `make run` / `make
 eval` measure.
+
+## Gate a bug-fix change on its regression test
+
+A bug fix should come with a test that fails before the fix and passes after it.
+`testagent gate` runs the tests of a change on the old code and on the new code and
+judges every test ID. The check uses no model.
+
+| Before | After | Verdict |
+|---|---|---|
+| failed | passed | `valid`: the test demonstrates the fix |
+| passed | passed | `no_signal`: the test does not notice the change |
+| failed | failed | `still_failing`: wrong test, or the bug is not fixed |
+| passed | failed | `regression`: the change broke this test |
+
+Try it on the bundled toy repository. The output is JSON, and `comment.md`
+holds the text for a pull request comment.
+
+```bash
+testagent gate --base examples/toyshop/repo --patch examples/toyshop/prs/fix_with_test.patch --markdown comment.md --lang en
+testagent gate --base examples/toyshop/repo --patch examples/toyshop/prs/fix_with_blind_test.patch --enforce
+```
+
+For your own project pass two checkouts with `--base` and `--head`. Both runs
+execute the project's tests, so use a disposable runner without secrets. A timeout,
+a flaky outcome, a skipped test or a file that cannot be collected on the old code
+is `unverified` and never counts as evidence. With `--issue ISSUE.md --generate`
+the agent writes a test when none is valid. The change under review replaces the
+self-written candidate fix as the oracle, and a generated test is offered only if
+it passes the same gate. See the [Chinese guide](docs/regression-gate.md) for the
+rules, the GitHub Actions workflow and what has not been verified yet.
 
 ## Prioritize the first pytest batch for a pull request
 
