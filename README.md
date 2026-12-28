@@ -204,6 +204,12 @@ self-written candidate fix as the oracle, and a generated test is offered only i
 it passes the same gate. See the [Chinese guide](docs/regression-gate.md) for the
 rules, the GitHub Actions workflow and what has not been verified yet.
 
+Replayed over 60 merged fix commits of more-itertools and click
+(`bench/gate_history.py`, records in `bench/gate_history.json`): 9 touch no
+executable code, 40 carry a valid regression test, and 11 do not. A manual review
+of those 11 found 5 behaviour fixes without a test that demonstrates them. The
+other 6 are typing, refactoring or release changes with "fix" in the title.
+
 ## Prioritize the first pytest batch for a pull request
 
 Use two checkouts of a Python project and a list of current pytest node IDs.
