@@ -1,0 +1,45 @@
+name: Regression test gate
+
+# For a pull request that fixes a bug: does it carry a test that fails before the change
+# and passes after it? The job executes the pull request's tests, so it gets a read-only
+# token and no secrets. The result is written to the job summary.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    # Bug fixes only. Adjust the rule to the labels and titles your team uses.
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'bug')
+      || startsWith(github.event.pull_request.title, 'fix')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the code before the change
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Check out the change
+        uses: actions/checkout@v4
+        with:
+          path: head
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # The gate comes from the base branch: a pull request cannot change the program that
+      # judges it. Each run still imports the project from its own copy of the code.
+      - name: Install the gate and the test dependencies from the base branch
+        run: python -m pip install -e './base[dev]'
+      - name: Run the changed tests before and after the change
+        run: |
+          testagent gate --base base --head head --markdown gate.md > gate.json
+          cat gate.md >> "$GITHUB_STEP_SUMMARY"
