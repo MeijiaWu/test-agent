@@ -177,11 +177,15 @@ python bench/run.py --method agent_knownfix --split test --limit 60 --run agent_
 - **只停自己启动的进程。** 要先停掉已有的服务来腾出显存，在档案里写 `before` 和 `after`，`after` 在失败时也会执行。
 - **环境变量不参与配置。** `LLAMA_ARG_*` 和 `LLAMA_API_KEY` 不会传给启动的服务，记录下来的命令就是全部配置。
 
+### GitHub 下载被限流
+
+SWT-Bench 为了算出每道题的镜像名，每次启动都要从 GitHub 下载该项目的依赖文件。请求被限流时，整次运行会在第一题之前失败，报 `Could not find requirements.txt`。现在每个文件下载成功一次后保存在 `.cache/swt_raw`，之后的运行和评分不再为它联网。被拒绝的请求会自动重试几次。第一次仍然需要联网。
+
 ## 已验证与未验证
 
 **已验证**
 
-- `python -m pytest -q` 共 135 项通过，其中 28 项为门禁测试，1 项覆盖 `agent_knownfix`，6 项覆盖模型启动器。门禁测试在 ToyShop 上用真实 pytest 执行，覆盖四种结论、参数化部分恢复、改坏未改动的测试、无法收集、弱证据、子测试、退出码不一致、不涉及可执行代码的改动、测试侧文件随测试带到旧代码、`src/` 布局。
+- `python -m pytest -q` 共 140 项通过，其中 28 项为门禁测试，1 项覆盖 `agent_knownfix`，6 项覆盖模型启动器，5 项覆盖 GitHub 下载缓存。门禁测试在 ToyShop 上用真实 pytest 执行，覆盖四种结论、参数化部分恢复、改坏未改动的测试、无法收集、弱证据、子测试、退出码不一致、不涉及可执行代码的改动、测试侧文件随测试带到旧代码、`src/` 布局。
 - 生成环节用脚本化模型验证了三件事：不再请求候选修复，真实修复能否决错误预期并触发重新设计，过不了门禁的生成结果不会给出。
 - 门禁在两个真实项目的 60 个已合并提交上跑通，结果见上一节。
 
@@ -189,6 +193,7 @@ python bench/run.py --method agent_knownfix --split test --limit 60 --run agent_
 
 - 没有用真实模型测过补测成功率，`agent_knownfix` 的 60 题实验也还没有运行。它在 Docker 里的路径没有测试覆盖，单元测试只覆盖了本地任务。
 - 模型启动器只在一个模拟 llama-server 接口的替身程序上测试过，没有在真实的 llama-server 和 GPU 上运行过。
+- GitHub 下载缓存只用替身的请求函数和替身的评测程序测试过，没有接真实的 SWT-Bench 运行过。
 - 工作流文件只做过语法检查，没有在 GitHub 上实际运行。
 - 只支持 pytest 和本地执行。Django 自带的测试运行器和 SWT-Bench 的 Docker 镜像还没有接入。
 - 测试侧文件按路径识别（目录名为 `tests`、`test`、`testing`，或文件名以 `test_` 开头）。`django/test/` 这类放在同名目录里的框架源码会被误当成测试侧。

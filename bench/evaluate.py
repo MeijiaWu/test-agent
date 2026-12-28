@@ -10,7 +10,6 @@ per-instance report.json files are collected into runs/<run>/eval.json.
 """
 import argparse
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -53,15 +52,14 @@ def main():
         msg = swt.docker_health()
         if msg:
             sys.exit("ERROR: " + msg)
-        cmd = [sys.executable, "-m", "src.main", "--dataset_name", "princeton-nlp/SWE-bench_Lite",
-               "--filter_swt", "--predictions_path", str(preds.resolve()),
-               "--max_workers", str(a.workers), "--run_id", a.run]
+        args = ["--dataset_name", "princeton-nlp/SWE-bench_Lite",
+                "--filter_swt", "--predictions_path", str(preds.resolve()),
+                "--max_workers", str(a.workers), "--run_id", a.run]
         # fresh scores: drop reports of an earlier evaluation of this run (predictions may have changed)
         shutil.rmtree(root / "run_instance_swt_logs" / a.run, ignore_errors=True)
-        print("$", " ".join(cmd))
-        # the harness imports its modules both as src.x and as top-level x
-        env = {**os.environ, "PYTHONPATH": os.pathsep.join(
-            [str(root / "src"), str(root), os.environ.get("PYTHONPATH", "")])}
+        print("$", sys.executable, "-m", "src.main", " ".join(args))
+        # the same command, started through a launcher that keeps the harness's GitHub downloads on disk
+        cmd, env = swt.main_command(root, args)
         subprocess.run(cmd, cwd=root, check=False, env=env)
     res = collect(root, a.run, rows[0]["model_name_or_path"], [r["instance_id"] for r in rows])
     (run_dir / "eval.json").write_text(json.dumps(res, indent=1))

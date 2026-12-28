@@ -8,12 +8,20 @@ behaves like the official evaluation.
 
 The harness is a plain checkout run as ``python -m src.main`` from its root;
 ``TESTAGENT_SWT_DIR`` (or ``swt_dir`` in the config) points at it.
+
+To name the Docker image of an instance the harness downloads that project's
+requirements file from GitHub, again in every process. GitHub limits the rate of
+these requests, and a refused one ends the run before the first task.
+``cache_downloads`` keeps each file on disk after the first success and retries a
+refused request, so later runs need no network for it.
 """
 
 from __future__ import annotations
 
+import hashlib
 import os
 import sys
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -34,8 +42,79 @@ def swt_dir(explicit: str | None = None) -> Path:
     return d
 
 
+RAW = "https://raw.githubusercontent.com/"
+
+
+class _Saved:
+    """A saved download with the attributes of ``requests.Response`` that the harness reads."""
+
+    status_code = 200
+
+    def __init__(self, text: str):
+        self.text = text
+
+
+def downloads_dir() -> Path:
+    return Path(os.environ.get("TESTAGENT_SWT_CACHE", ".cache/swt_raw")).resolve()
+
+
+def cache_downloads(folder: str | Path | None = None, waits=(2, 5, 15, 30)) -> None:
+    """Keep the files the harness fetches from raw.githubusercontent.com, and retry a refused
+    request. Only successful downloads are kept: a 404 is how the harness learns that a
+    project keeps its requirements under another path, so it is passed on as it is.
+
+    The harness reaches ``requests.get`` under two module names (``src.utils`` and ``utils``),
+    so the function itself is wrapped. Other URLs go through untouched.
+    """
+    import requests
+
+    if getattr(requests.get, "keeps_downloads", False):
+        return
+    folder = Path(folder) if folder else downloads_dir()
+    plain = requests.get
+
+    def get(url, *args, **kwargs):
+        if not str(url).startswith(RAW):
+            return plain(url, *args, **kwargs)
+        saved = folder / (hashlib.sha256(str(url).encode()).hexdigest()[:32] + ".txt")
+        if saved.is_file():
+            return _Saved(saved.read_text(encoding="utf-8"))
+        for attempt, wait in enumerate((0, *waits)):
+            time.sleep(wait)
+            try:
+                reply = plain(url, *args, **kwargs)
+            except requests.RequestException:
+                if attempt == len(waits):
+                    raise
+                continue
+            if reply.status_code == 200:
+                folder.mkdir(parents=True, exist_ok=True)
+                partial = saved.with_name(f"{saved.name}.{os.getpid()}.{id(reply)}")
+                partial.write_text(reply.text, encoding="utf-8")
+                os.replace(partial, saved)                 # tasks run in threads: never a half-written file
+                return reply
+            if reply.status_code == 404:
+                return reply
+        return reply                                       # still refused: the harness reports it
+
+    get.keeps_downloads = True
+    requests.get = get
+
+
+def main_command(root: Path, args: list[str]) -> tuple[list[str], dict]:
+    """``python -m src.main ARGS`` from the harness root, with its downloads kept on disk.
+    Returns the command and its environment."""
+    launcher = ("import runpy, sys; from testagent import swt; swt.cache_downloads(sys.argv.pop(1)); "
+                "runpy.run_module('src.main', run_name='__main__', alter_sys=True)")
+    here = Path(__file__).resolve().parents[1]             # so the launcher finds this package
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(
+        [str(here), str(Path(root) / "src"), str(root), os.environ.get("PYTHONPATH", "")])}
+    return [sys.executable, "-c", launcher, str(downloads_dir()), *args], env
+
+
 @lru_cache(maxsize=None)
 def _mods(root: str):
+    cache_downloads()             # resolved before the directory change below
     # The harness imports itself both as ``src.x`` and as top-level ``x``
     # (``pip install -e`` exposes both); put both locations on the path.
     for p in (os.path.join(root, "src"), root):
