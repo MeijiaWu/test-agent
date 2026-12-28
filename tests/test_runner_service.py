@@ -3,6 +3,7 @@ import subprocess
 import sys
 import time
 
+import pytest
 from fastapi.testclient import TestClient
 
 from conftest import BROKEN_IMPORT, GOOD_TEST, ROOT, TOY, script
@@ -30,6 +31,21 @@ def test_run_task_local_and_fail_to_pass(tmp_path):
     # a test that passes on the buggy code is not a reproduction
     assert evaluate_local(task, {"tests/test_t.py": "def test_ok():\n    assert True\n"})["resolved"] is False
     json.dumps(res)                                  # trajectories must be serialisable
+
+
+def test_known_fix_method_uses_the_real_fix_as_the_oracle(tmp_path):
+    from testagent.runner import known_fix
+
+    task = toy_task()
+    overlay = known_fix(task, task["local_repo"])
+    assert list(overlay) == ["shop/paginate.py"] and "limit = DEFAULT_LIMIT" in overlay["shop/paginate.py"]
+    llm = ScriptedLLM(script=script([GOOD_TEST]))
+    res = run_task(task, load(overrides=["llm.cache_dir=null"]), "agent_knownfix", tmp_path, llm=llm)
+    assert res["final_verdict"] == "reproduces_issue" and res["final_fix_check"] == "confirmed"
+    assert "candidate_fix" not in [name for name, _ in llm.prompts]       # nothing to guess
+    assert evaluate_local(task, res["final_files"])["resolved"]
+    with pytest.raises(ValueError, match="no fix in the task"):
+        known_fix({"instance_id": "x"}, task["local_repo"])
 
 
 def test_api_run_and_event_stream():

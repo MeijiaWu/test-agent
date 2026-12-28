@@ -6,19 +6,26 @@ A task is either
 * an SWT-bench instance (the full record, gold fields included -- they are
   needed to locate the Docker image and stay inside this module), or
 * a local task: ``{"instance_id", "repo", "problem_statement", "local_repo": path}``
-  with an optional ``fix_patch`` used only by ``evaluate_local``.
+  with an optional ``fix_patch`` used by ``evaluate_local`` and by ``agent_knownfix``.
+
+``agent_knownfix`` is the setting of a change under review: the real fix exists
+and is the oracle of the fail-to-pass check instead of a candidate fix written by
+the model. Its results are not SWT-bench scores, where the fix is hidden.
 """
 
 from __future__ import annotations
 
 import copy
+import re
+import tempfile
 from pathlib import Path
 
 from .agent import TestAgent
 from .config import Config
+from .gate import patched_copy
 from .llm import BaseLLM, OpenAICompatLLM
 from .oneshot import run_oneshot
-from .rag import RepoIndex
+from .rag import RepoIndex, is_test_path
 from .sandbox import DockerSandbox, LocalSandbox
 from .swt import PUBLIC_FIELDS, swt_dir
 from .tracing import Tracer
@@ -30,6 +37,7 @@ METHODS = {
     "agent_noreview": ["agent.use_review=false"],
     "agent_noexec": ["agent.use_exec=false"],
     "agent_nofix": ["agent.use_fix_check=false"],
+    "agent_knownfix": [],          # the task's real fix is the oracle (a change under review)
     "oneshot": [],
 }
 
@@ -48,6 +56,21 @@ def method_config(cfg: Config, method: str) -> Config:
         key, _, val = rest.partition("=")
         setattr(getattr(c, sec), key, val.lower() == "true")
     return c
+
+
+def known_fix(task: dict, repo_dir: Path) -> dict[str, str]:
+    """The task's real fix as edited Python source files: path -> new content."""
+    patch = task.get("patch") or (Path(task["fix_patch"]).read_text() if task.get("fix_patch") else "")
+    if not patch.strip():
+        raise ValueError(f"{task['instance_id']}: no fix in the task (expected 'patch' or 'fix_patch')")
+    with tempfile.TemporaryDirectory(prefix="testagent_fix_") as tmp:
+        fixed = patched_copy(repo_dir, patch, Path(tmp) / "fixed")
+        paths = sorted(set(re.findall(r"^\+\+\+ b/([^\t\n]+)", patch, re.M)))
+        overlay = {p: (fixed / p).read_text(errors="replace") for p in paths
+                   if p.endswith(".py") and not is_test_path(p) and (fixed / p).is_file()}
+    if not overlay:
+        raise ValueError(f"{task['instance_id']}: the fix edits no Python source file")
+    return overlay
 
 
 def make_sandbox(task: dict, cfg: Config, workdir: Path):
@@ -75,7 +98,9 @@ def run_task(task: dict, cfg: Config, method: str = "agent", workdir: str | Path
     if method == "oneshot":
         state = run_oneshot(view, llm, sandbox, index, cfg.agent, tracer)
     else:
-        state = TestAgent(llm, sandbox, index, cfg.agent, tracer, repo_root=repo_dir).run(view)
+        # the fix comes from the full record and goes to the sandbox only: ``view`` never holds it
+        known = known_fix(task, repo_dir) if method == "agent_knownfix" else None
+        state = TestAgent(llm, sandbox, index, cfg.agent, tracer, repo_root=repo_dir, known_fix=known).run(view)
     state = {k: v for k, v in state.items() if k != "task"}
     return {"instance_id": task["instance_id"], "method": method, **state}
 
