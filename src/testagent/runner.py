@@ -16,13 +16,15 @@ the model. Its results are not SWT-bench scores, where the fix is hidden.
 from __future__ import annotations
 
 import copy
+import os
 import re
+import shutil
+import subprocess
 import tempfile
 from pathlib import Path
 
 from .agent import TestAgent
 from .config import Config
-from .gate import patched_copy
 from .llm import BaseLLM, OpenAICompatLLM
 from .oneshot import run_oneshot
 from .rag import RepoIndex, is_test_path
@@ -59,15 +61,32 @@ def method_config(cfg: Config, method: str) -> Config:
 
 
 def known_fix(task: dict, repo_dir: Path) -> dict[str, str]:
-    """The task's real fix as edited Python source files: path -> new content."""
-    patch = task.get("patch") or (Path(task["fix_patch"]).read_text() if task.get("fix_patch") else "")
+    """The task's real fix as edited Python source files: path -> new content.
+
+    The SWT-bench loader stores the fix as ``golden_code_patch``, plain SWE-bench records as
+    ``patch``, a local task as the path ``fix_patch``.
+    """
+    patch = task.get("golden_code_patch") or task.get("patch") or \
+        (Path(task["fix_patch"]).read_text() if task.get("fix_patch") else "")
     if not patch.strip():
-        raise ValueError(f"{task['instance_id']}: no fix in the task (expected 'patch' or 'fix_patch')")
+        raise ValueError(f"{task['instance_id']}: no fix in the task "
+                         "(expected 'golden_code_patch', 'patch' or 'fix_patch')")
+    touched = sorted({p for p in re.findall(r"^(?:---|\+\+\+) [ab]/([^\t\n]+)", patch, re.M)
+                      if not Path(p).is_absolute() and ".." not in Path(p).parts})
     with tempfile.TemporaryDirectory(prefix="testagent_fix_") as tmp:
-        fixed = patched_copy(repo_dir, patch, Path(tmp) / "fixed")
-        paths = sorted(set(re.findall(r"^\+\+\+ b/([^\t\n]+)", patch, re.M)))
-        overlay = {p: (fixed / p).read_text(errors="replace") for p in paths
-                   if p.endswith(".py") and not is_test_path(p) and (fixed / p).is_file()}
+        tree = Path(tmp) / "tree"                     # only the files the fix touches, not the repository
+        tree.mkdir()
+        for rel in touched:
+            if (Path(repo_dir) / rel).is_file():
+                (tree / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(Path(repo_dir) / rel, tree / rel)
+        done = subprocess.run(["git", "apply", "--whitespace=nowarn", "-"], cwd=tree, input=patch,
+                              capture_output=True, text=True,
+                              env={**os.environ, "GIT_CEILING_DIRECTORIES": tmp})
+        if done.returncode:
+            raise ValueError(f"{task['instance_id']}: the fix does not apply: {done.stderr.strip()[:300]}")
+        overlay = {rel: (tree / rel).read_text(errors="replace") for rel in touched
+                   if rel.endswith(".py") and not is_test_path(rel) and (tree / rel).is_file()}
     if not overlay:
         raise ValueError(f"{task['instance_id']}: the fix edits no Python source file")
     return overlay

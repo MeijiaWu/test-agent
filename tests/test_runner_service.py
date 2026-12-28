@@ -46,6 +46,12 @@ def test_known_fix_method_uses_the_real_fix_as_the_oracle(tmp_path):
     assert evaluate_local(task, res["final_files"])["resolved"]
     with pytest.raises(ValueError, match="no fix in the task"):
         known_fix({"instance_id": "x"}, task["local_repo"])
+    # an SWT-bench record carries the fix as text under golden_code_patch, a SWE-bench record under patch
+    text = (TOY / "fix.patch").read_text()
+    for field in ("golden_code_patch", "patch"):
+        assert known_fix({"instance_id": "x", field: text}, task["local_repo"]) == overlay
+    with pytest.raises(ValueError, match="does not apply"):
+        known_fix({"instance_id": "x", "patch": text.replace("limit = 50", "limit = 51")}, task["local_repo"])
 
 
 def test_api_run_and_event_stream():
